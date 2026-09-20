@@ -216,7 +216,10 @@
 
 <script src="assets/js/script.js" defer></script>
 <script>
-const API_URL = 'https://frogeais.app.n8n.cloud/webhook/list-mandats-public';
+// La vitrine passe par une fonction Pages de meme origine : elle met la reponse en
+// cache une heure et porte le secret vers n8n. L'adresse du webhook n'est plus ici
+// (audit du 19/09, point 3.5 : un appel = 34,8 s et une execution n8n, sans cache).
+const API_URL = '/api/biens';
 const EFFICITY_PROFILE = 'https://www.efficity.com/jfrogeais';
 let allMandats = [];
 let currentFilter = 'all';
@@ -302,7 +305,8 @@ const renderVendus = (vendus) => {
 };
 
 fetch(API_URL).then(r => r.json()).then(data => {
-  allMandats = data.mandats || [];
+  if (!data || !Array.isArray(data.mandats)) throw new Error(data && data.erreur ? data.erreur : 'reponse inattendue');
+  allMandats = data.mandats;
   renderBiens();
   renderVendus(data.vendus);
 }).catch(() => {
