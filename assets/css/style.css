@@ -833,7 +833,7 @@ ul { list-style: none; }
   font-family: inherit;
   font-size: 15px;
   padding: 12px 14px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid #85857f; /* 18/12 : contour de champ à 3,55:1 (WCAG 1.4.11) ; --line-strong reste pour les filets */
   border-radius: var(--r-sm);
   background: var(--paper);
   color: var(--ink);
@@ -843,7 +843,8 @@ ul { list-style: none; }
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  outline: none;
+  outline: 2px solid var(--marine);
+  outline-offset: 2px;
   border-color: var(--efficity-green);
   box-shadow: 0 0 0 3px var(--efficity-green-mute);
 }
@@ -1276,7 +1277,8 @@ ul { list-style: none; }
 .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 760px; margin: var(--sp-6) auto 0; }
 .faq-item { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; transition: box-shadow .2s; }
 .faq-item:hover { box-shadow: 0 6px 20px rgba(24,48,96,.09); }
-.faq-item summary { font-weight: 600; font-size: 16px; cursor: pointer; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--marine); }
+.faq-item summary:focus-visible { outline: 3px solid var(--marine); outline-offset: 4px; }
+.faq-item summary { font-weight: 600; font-size: 16px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--marine); }
 .faq-item summary::after { content: "+"; font-size: 22px; color: var(--forest); flex-shrink: 0; transition: transform .2s; }
 .faq-item[open] summary::after { transform: rotate(45deg); }
 .faq-item summary::-webkit-details-marker { display: none; }
