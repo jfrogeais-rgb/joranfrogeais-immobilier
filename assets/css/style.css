@@ -1536,3 +1536,6 @@ picture { display: contents; }
 .article-section a:not(.btn) { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; }
 .article-section a:not(.btn):hover { color: var(--forest); }
 .article-section .callout-action a { font-weight: 600; white-space: nowrap; }
+
+/* Bloc de fin de page (vendre, acheter) : air entre le texte et les boutons (22/12) */
+.fin-de-page .hero-cta-row { margin-top: var(--sp-6); }
