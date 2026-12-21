@@ -2,6 +2,34 @@
    JF IMMOBILIER — Design System v2
    ============================================ */
 
+/* ============ POLICES ============
+   Hébergées sur le site (licence SIL OFL), sous-ensemble latin.
+   Fichiers variables : un fichier par style couvre toutes les graisses utilisées. */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/assets/fonts/source-sans-3-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/assets/fonts/playfair-display-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/assets/fonts/playfair-display-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   /* Marine — sombre structurel (fond de la photo Efficity, #284070 relevé)
      Remplace le quasi-noir : pied de page, nav au défilement, titres, aplats. */
@@ -1402,3 +1430,45 @@ main { display: block; }
 .liens-estimer a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; }
 .estimer-article .article-section a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; }
 .estimer-article .article-section a:hover { color: var(--forest); }
+
+/* ============ PAGES MONTFORT ============
+   conseiller-immobilier-montfort-sur-meu et vivre-a-montfort-sur-meu.
+   Remplacent les style="" des autres pages : mêmes valeurs, en classes. */
+.nav-logo-img { height: 36px; width: auto; display: block; }
+.footer-logo-img { height: 30px; width: auto; display: block; }
+.montfort-espace-haut { margin-top: var(--sp-5); }
+.montfort-espace-haut-sm { margin-top: var(--sp-4); font-size: 16px; }
+.montfort-espace-haut-lg { margin-top: var(--sp-6); }
+.montfort-texte {
+  color: var(--muted-strong);
+  line-height: 1.7;
+  margin: var(--sp-4) 0;
+}
+.montfort-sous-titre {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: var(--sp-6) 0 var(--sp-3);
+}
+.montfort-communes {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--sp-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.montfort-communes a {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--marine);
+  font-size: 15px;
+  font-weight: 500;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+.montfort-communes a:hover { border-color: var(--efficity-green); color: var(--ink); }
+.article-section p.montfort-sources { font-size: 14px; color: var(--muted); }
+.montfort-article a { color: var(--marine); text-decoration: underline; text-underline-offset: 2px; }
