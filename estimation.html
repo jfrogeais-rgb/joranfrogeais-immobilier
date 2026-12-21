@@ -676,6 +676,13 @@ input:focus, select:focus, textarea:focus {
   .header h1 { font-size: 22px; }
   .step-indicator span:not(.step-number) { display: none; }
 }
+/* Téléphone visible dans l'en-tête et sous le formulaire, message d'erreur lisible (22/12) */
+.header-tel { margin-top: 10px; }
+.header-tel a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.form-tel { margin-top: 18px; text-align: center; font-size: 14px; color: var(--gray-700); }
+.form-tel a { color: var(--vert-action-deep); font-weight: 700; white-space: nowrap; }
+.form-erreur { margin-top: 16px; padding: 12px 14px; border-radius: 8px; background: #fdf0ef; color: #9b2c22; font-size: 14px; font-weight: 600; }
+.form-erreur[hidden] { display: none; }
 /* Lien d'évitement : hors du flux. Sans cette règle il prenait une colonne du corps en flex et poussait le formulaire à droite sur mobile (22/12). */
 .lien-evitement { position: absolute; left: 12px; top: -100px; z-index: 200; padding: 10px 16px; background: var(--marine); color: #fafaf9; font-weight: 600; border-radius: 8px; }
 .lien-evitement:focus { top: 12px; outline: 3px solid var(--efficity-yellow); outline-offset: 2px; }
@@ -793,7 +800,7 @@ input:focus, select:focus, textarea:focus {
       </div>
       <div class="side-name">Joran Frogeais</div>
       <div class="side-role">Conseiller Immobilier Efficity</div>
-      <div class="side-role" style="opacity:0.8; font-size:13px;">Intervention partout en France</div>
+      <div class="side-role" style="opacity:0.8; font-size:13px;">Montfort-sur-Meu et ouest de Rennes</div>
     </div>
 
     <div class="side-values">
@@ -835,7 +842,7 @@ input:focus, select:focus, textarea:focus {
       <div class="agent-photo"></div>
       <div class="agent-info">
         <h2>Joran Frogeais</h2>
-        <p>Conseiller Immobilier · Intervention partout en France</p>
+        <p>Conseiller immobilier · Montfort-sur-Meu, ouest de Rennes</p>
       </div>
     </div>
     <h1>Demande d'estimation immobilière</h1>
@@ -843,6 +850,7 @@ input:focus, select:focus, textarea:focus {
     <p class="subtitle" style="margin-top:10px">
       <a href="/exemple-rapport-estimation" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Voir à quoi ressemble l'étude que vous allez recevoir</a>
     </p>
+  <p class="subtitle header-tel">Une question avant de remplir ? <a href="tel:+33758631170">07 58 63 11 70</a></p>
   </header>
 
   <!-- PROGRESS -->
@@ -909,7 +917,7 @@ input:focus, select:focus, textarea:focus {
       <div class="form-group">
         <label for="adresse">Adresse du bien <span class="required">*</span></label>
         <input type="text" id="adresse" name="adresse" placeholder="Numéro, rue, code postal, ville" required>
-        <span class="hint">Adresse précise — utilisée uniquement pour l'estimation.</span>
+        <span class="hint">Adresse précise, utilisée uniquement pour l'estimation.</span>
       </div>
 
       <div class="form-row">
@@ -1048,7 +1056,7 @@ input:focus, select:focus, textarea:focus {
       <div class="form-group">
         <label for="tel">Téléphone</label>
         <input type="tel" id="tel" name="tel" placeholder="06 12 34 56 78">
-        <span class="hint">Optionnel — me permet de vous rappeler si question sur l'estimation.</span>
+        <span class="hint">Facultatif. Il me sert seulement à vous rappeler si une question se pose sur l'estimation.</span>
       </div>
 
       <div class="form-group">
@@ -1088,10 +1096,13 @@ input:focus, select:focus, textarea:focus {
       <button type="button" class="btn btn-primary" id="btnNext">Continuer</button>
     </div>
 
+    <p class="form-erreur" id="formErreur" role="alert" hidden></p>
+    <p class="form-tel">Vous préférez en parler ? Appelez-moi au <a href="tel:+33758631170">07 58 63 11 70</a>, du lundi au samedi.</p>
+
     <!-- TRUST -->
     <div class="trust-badges">
       <div class="trust-badge"><span class="icon">✓</span>100% gratuit</div>
-      <div class="trust-badge"><span class="icon">✓</span>Réponse 24h</div>
+      <div class="trust-badge"><span class="icon">✓</span>Réponse sous 24 h ouvrées</div>
       <div class="trust-badge"><span class="icon">✓</span>Données sécurisées RGPD</div>
       <div class="trust-badge"><span class="icon">✓</span>Sans engagement</div>
     </div>
@@ -1147,25 +1158,54 @@ function updateUI() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// Message lisible au lieu d'un simple contour rouge de deux secondes (22/12).
+// Seule la présentation change : mêmes champs obligatoires, mêmes données envoyées.
+function montrerErreur(champ, message) {
+  const zone = document.getElementById("formErreur");
+  // Le message se place juste sous le champ concerné, là où le regard est.
+  const bloc = champ.closest(".form-group, .rgpd-box");
+  if (bloc) bloc.after(zone);
+  zone.textContent = message;
+  zone.hidden = false;
+  champ.setAttribute("aria-invalid", "true");
+  champ.style.borderColor = "#e74c3c";
+  champ.focus();
+  zone.scrollIntoView({ block: "nearest" });
+  const effacer = () => {
+    champ.removeAttribute("aria-invalid");
+    champ.style.borderColor = "";
+    zone.hidden = true;
+  };
+  champ.addEventListener("input", effacer, { once: true });
+  champ.addEventListener("change", effacer, { once: true });
+}
+
+function nomDuChamp(champ) {
+  const label = document.querySelector(`label[for="${champ.id}"]`);
+  return label ? label.textContent.replace("*", "").trim() : "ce champ";
+}
+
 function validateStep(step) {
   const stepEl = document.querySelector(`.step-content[data-step="${step}"]`);
-  const required = stepEl.querySelectorAll('[required]');
+  const required = stepEl.querySelectorAll("[required]");
   for (const f of required) {
-    if (!f.value || (f.type === 'checkbox' && !f.checked)) {
-      f.focus();
-      f.style.borderColor = '#e74c3c';
-      setTimeout(() => f.style.borderColor = '', 2000);
+    if (f.type === "checkbox" && !f.checked) {
+      montrerErreur(f, "Cochez la case de confidentialité pour recevoir votre estimation.");
+      return false;
+    }
+    if (!f.value) {
+      montrerErreur(f, "Il manque : " + nomDuChamp(f) + ".");
       return false;
     }
   }
   if (step === 3) {
-    const email = document.getElementById('email');
+    const email = document.getElementById("email");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
-      email.focus();
-      email.style.borderColor = '#e74c3c';
+      montrerErreur(email, "L'adresse email semble incomplète, par exemple prenom.nom@gmail.com.");
       return false;
     }
   }
+  document.getElementById("formErreur").hidden = true;
   return true;
 }
 
