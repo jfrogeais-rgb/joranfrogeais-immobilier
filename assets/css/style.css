@@ -1530,3 +1530,9 @@ picture { display: contents; }
 /* Ligne auteur et date sous le H1 des guides et des pages Montfort */
 .maj-auteur { margin: var(--sp-3) 0 0; font-size: 14px; color: var(--muted); }
 .maj-auteur a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Liens dans le texte des guides et pages éditoriales : visibles comme liens (22/12).
+   Avant, « a { color: inherit } » les rendait identiques au texte. */
+.article-section a:not(.btn) { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; }
+.article-section a:not(.btn):hover { color: var(--forest); }
+.article-section .callout-action a { font-weight: 600; white-space: nowrap; }
