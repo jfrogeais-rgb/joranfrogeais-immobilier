@@ -676,6 +676,9 @@ input:focus, select:focus, textarea:focus {
   .header h1 { font-size: 22px; }
   .step-indicator span:not(.step-number) { display: none; }
 }
+/* Lien d'évitement : hors du flux. Sans cette règle il prenait une colonne du corps en flex et poussait le formulaire à droite sur mobile (22/12). */
+.lien-evitement { position: absolute; left: 12px; top: -100px; z-index: 200; padding: 10px 16px; background: var(--marine); color: #fafaf9; font-weight: 600; border-radius: 8px; }
+.lien-evitement:focus { top: 12px; outline: 3px solid var(--efficity-yellow); outline-offset: 2px; }
 </style>
 <!-- SEO_SCHEMA_GEO -->
 <script type="application/ld+json">
