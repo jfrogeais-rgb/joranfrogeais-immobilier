@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mes critères de recherche — Joran Frogeais Efficity</title>
-<meta name="description" content="Mettez à jour vos critères de recherche. Je vous propose les biens correspondants, y compris off-market via le réseau Efficity.">
+<title>Recherche immobilière ouest de Rennes — Joran Frogeais</title>
+<meta name="description" content="Maison, appartement ou terrain à l'ouest de Rennes : décrivez ce que vous cherchez, je vous écris dès qu'un bien correspond, y compris hors annonces.">
 <meta name="theme-color" content="#284070">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mes critères de recherche — Joran Frogeais Efficity">
-<meta property="og:description" content="Mettez à jour vos critères de recherche. Je vous propose les biens correspondants, y compris off-market via le réseau Efficity.">
+<meta property="og:title" content="Recherche immobilière ouest de Rennes — Joran Frogeais">
+<meta property="og:description" content="Maison, appartement ou terrain à l'ouest de Rennes : décrivez ce que vous cherchez, je vous écris dès qu'un bien correspond, y compris hors annonces.">
 <meta property="og:url" content="https://joranfrogeaisimmobilier.com/criteres-acheteur">
 <meta property="og:image" content="https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Joran Frogeais — Conseiller Efficity">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mes critères de recherche — Joran Frogeais Efficity">
-<meta name="twitter:description" content="Mettez à jour vos critères de recherche. Je vous propose les biens correspondants, y compris off-market via le réseau Efficity.">
+<meta name="twitter:title" content="Recherche immobilière ouest de Rennes — Joran Frogeais">
+<meta name="twitter:description" content="Maison, appartement ou terrain à l'ouest de Rennes : décrivez ce que vous cherchez, je vous écris dès qu'un bien correspond, y compris hors annonces.">
 <meta name="twitter:image" content="https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg">
 <link rel="canonical" href="https://joranfrogeaisimmobilier.com/criteres-acheteur">
 <link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml">
@@ -367,6 +367,11 @@ input:focus, textarea:focus {
   .form-content { padding: 28px 24px 32px; }
   .header h1 { font-size: 24px; }
 }
+/* Téléphone en tête et message d'erreur lisible (22/12) */
+.header-tel { margin-top: 10px; }
+.header-tel a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.form-erreur { margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: #fdf0ef; color: #9b2c22; font-size: 14px; font-weight: 600; }
+.form-erreur[hidden] { display: none; }
 /* Lien d'évitement : hors du flux. Sans cette règle il prenait une colonne du corps en flex et poussait le formulaire à droite sur mobile (22/12). */
 .lien-evitement { position: absolute; left: 12px; top: -100px; z-index: 200; padding: 10px 16px; background: var(--marine); color: #fafaf9; font-weight: 600; border-radius: 8px; }
 .lien-evitement:focus { top: 12px; outline: 3px solid var(--efficity-yellow); outline-offset: 2px; }
@@ -470,7 +475,7 @@ input:focus, textarea:focus {
       </div>
       <div class="side-name">Joran Frogeais</div>
       <div class="side-role">Conseiller Immobilier Efficity</div>
-      <div class="side-role" style="opacity:0.8; font-size:13px;">Rennes &amp; toute la France</div>
+      <div class="side-role" style="opacity:0.8; font-size:13px;">Montfort-sur-Meu et ouest de Rennes</div>
     </div>
 
     <div class="side-values">
@@ -506,11 +511,12 @@ input:focus, textarea:focus {
       <div class="agent-photo"></div>
       <div class="agent-info">
         <h2>Joran Frogeais</h2>
-        <p>Conseiller Immobilier · Rennes &amp; toute la France</p>
+        <p>Conseiller immobilier · Montfort-sur-Meu, ouest de Rennes</p>
       </div>
     </div>
-    <h1>Mettez à jour vos critères de recherche</h1>
-    <p class="subtitle">2 minutes pour préciser ce que vous cherchez. Je vous recontacte dès qu'un bien matche.</p>
+    <h1>Décrivez le bien que vous cherchez</h1>
+    <p class="subtitle">Deux minutes pour dire ce que vous cherchez. Je vous écris dès qu'un bien correspond. Vous m'avez déjà écrit ? Le même formulaire met vos critères à jour.</p>
+    <p class="subtitle header-tel">Plus simple au téléphone ? <a href="tel:+33758631170">07 58 63 11 70</a></p>
   </header>
 
   <form class="form-content" id="critForm" onsubmit="return false;">
@@ -529,13 +535,13 @@ input:focus, textarea:focus {
     <div class="form-group">
       <label for="email">Email <span class="required">*</span></label>
       <input type="email" id="email" name="email" placeholder="jean.dupont@email.com" required>
-      <span class="hint">Si vous êtes déjà dans mon CRM, vos critères seront mis à jour automatiquement.</span>
+      <span class="hint">Si vous m'avez déjà écrit avec cette adresse, vos critères existants sont remplacés par ceux-ci.</span>
     </div>
 
     <div class="form-group">
       <label for="tel">Téléphone</label>
       <input type="tel" id="tel" name="tel" placeholder="06 12 34 56 78">
-      <span class="hint">Optionnel — me permet de vous joindre rapidement quand un bien matche.</span>
+      <span class="hint">Facultatif. Il me sert à vous prévenir vite quand un bien correspond.</span>
     </div>
 
     <div class="form-group">
@@ -553,8 +559,8 @@ input:focus, textarea:focus {
 
     <div class="form-group">
       <label for="zone_recherche">Zone de recherche</label>
-      <input type="text" id="zone_recherche" name="zone_recherche" placeholder="Rennes, Bruz, Cesson…">
-      <span class="hint">Les villes ou quartiers qui vous intéressent — séparés par des virgules.</span>
+      <input type="text" id="zone_recherche" name="zone_recherche" placeholder="Montfort-sur-Meu, Mordelles, Le Rheu…">
+      <span class="hint">Les communes ou quartiers qui vous intéressent, séparés par des virgules.</span>
     </div>
 
     <div class="form-group">
@@ -580,11 +586,12 @@ input:focus, textarea:focus {
     </div>
 
     <div id="turnstile-crit" aria-hidden="true"></div>
-    <button type="button" class="btn btn-primary" id="btnSubmit">Mettre à jour mes critères</button>
+    <button type="button" class="btn btn-primary" id="btnSubmit">Envoyer mes critères</button>
     <p style="margin-top:12px;font-size:13px;line-height:1.5;color:#6b6b68;">Vos coordonnées et vos critères servent à vous proposer les biens qui y correspondent et à vous recontacter à ce sujet. Ils sont conservés trois ans après notre dernier échange. Vous pouvez refuser les mails de suivi en répondant STOP et demander l'effacement de vos données à tout moment. Détail dans la <a href="/confidentialite" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">politique de confidentialité</a>.</p>
 
+    <p class="form-erreur" id="formErreur" role="alert" hidden></p>
     <div class="success-box" id="successBox">
-      <strong>Critères mis à jour.</strong><br>
+      <strong>Critères bien reçus.</strong><br>
       Je vous recontacte dès qu'un bien correspond.
     </div>
 
@@ -636,24 +643,41 @@ const btn = document.getElementById('btnSubmit');
 const successBox = document.getElementById('successBox');
 const errorBox = document.getElementById('errorBox');
 
+// Message lisible sous le champ au lieu d'un simple contour rouge (22/12). Mêmes champs, même envoi.
+function montrerErreur(champ, message) {
+  const zone = document.getElementById("formErreur");
+  const bloc = champ.closest(".form-group");
+  if (bloc) bloc.after(zone);
+  zone.textContent = message;
+  zone.hidden = false;
+  champ.setAttribute("aria-invalid", "true");
+  champ.style.borderColor = "#e74c3c";
+  champ.focus();
+  zone.scrollIntoView({ block: "nearest" });
+  champ.addEventListener("input", () => {
+    champ.removeAttribute("aria-invalid");
+    champ.style.borderColor = "";
+    zone.hidden = true;
+  }, { once: true });
+}
+
 function validate() {
-  successBox.classList.remove('show');
-  errorBox.classList.remove('show');
-  const required = form.querySelectorAll('[required]');
+  successBox.classList.remove("show");
+  errorBox.classList.remove("show");
+  const required = form.querySelectorAll("[required]");
   for (const f of required) {
     if (!f.value || !f.value.trim()) {
-      f.focus();
-      f.style.borderColor = '#e74c3c';
-      setTimeout(() => f.style.borderColor = '', 2500);
+      const label = document.querySelector(`label[for="${f.id}"]`);
+      montrerErreur(f, "Il manque : " + (label ? label.textContent.replace("*", "").trim() : "ce champ") + ".");
       return false;
     }
   }
-  const email = document.getElementById('email');
+  const email = document.getElementById("email");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
-    email.focus();
-    email.style.borderColor = '#e74c3c';
+    montrerErreur(email, "L'adresse email semble incomplète, par exemple prenom.nom@gmail.com.");
     return false;
   }
+  document.getElementById("formErreur").hidden = true;
   return true;
 }
 
