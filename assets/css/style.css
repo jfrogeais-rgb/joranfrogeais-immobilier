@@ -1486,3 +1486,15 @@ main { display: block; }
 /* ===== GUIDES DÉTAILLÉS (page Conseils) ===== */
 .liens-guides { list-style: none; padding: 0; margin: var(--sp-5) 0 0; display: grid; gap: var(--sp-3); }
 .liens-guides a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; font-size: 17px; }
+
+/* ===== SECTEUR : page Estimation par commune et maillage des pages commune ===== */
+.secteur-liste { list-style: none; padding: 0; margin: var(--sp-5) 0 var(--sp-6); border-top: 1px solid var(--line); }
+.secteur-liste li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.secteur-commune { font-size: 17px; font-weight: 600; color: var(--ink); }
+.secteur-commune small { font-weight: 400; font-size: 14px; color: var(--muted); margin-left: 6px; }
+.secteur-liens { display: flex; gap: var(--sp-4); }
+.secteur-liens a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; font-size: 16px; }
+.fil-ariane { font-size: 14px; color: var(--muted); margin-bottom: var(--sp-4); }
+.fil-ariane ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.fil-ariane li + li::before { content: "›"; margin-right: 6px; color: var(--muted); }
+.fil-ariane a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; }
