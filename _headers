@@ -12,8 +12,30 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
 
-/assets/*
+# Cache des fichiers statiques. Une règle par dossier : si deux règles donnaient
+# le même en-tête, Cloudflare Pages joindrait les deux valeurs.
+# CSS et JS : noms fixes (style.css, script.js) qui changent de contenu à chaque
+# retouche, donc cache court. Le navigateur réutilise sa copie une heure, puis la
+# revérifie ; pendant un jour il peut servir l'ancienne copie le temps de la revérifier.
+/assets/css/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/assets/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# Polices : un fichier ne change jamais de contenu sous le même nom.
+/assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Images : on peut remplacer une photo sous le même nom, donc une semaine, pas un an.
+/assets/photos/*
+  Cache-Control: public, max-age=604800
+
+/assets/etude/*
+  Cache-Control: public, max-age=604800
+
+/assets/favicon/*
+  Cache-Control: public, max-age=604800
 
 /favicon.ico
   Cache-Control: public, max-age=604800
