@@ -1335,17 +1335,19 @@ ul { list-style: none; }
     left: 0;
     right: 0;
     flex-direction: column;
-    background: var(--verre-fort);
-    -webkit-backdrop-filter: var(--verre-flou);
-    backdrop-filter: var(--verre-flou);
+    /* Panneau plein : imbriqué dans la barre de verre, un second
+       backdrop-filter ne voit pas la page et laissait lire le titre au travers. */
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     padding: var(--sp-5);
     gap: var(--sp-4);
-    border: 1px solid var(--verre-liseré);
+    border: 1px solid var(--line);
     border-radius: var(--r-lg);
-    box-shadow: var(--verre-ombre);
+    box-shadow: 0 16px 40px rgba(24, 48, 96, 0.18);
     align-items: stretch;
   }
-  .nav.scrolled .nav-links { background: rgba(40, 64, 112, 0.92); border-color: rgba(255, 255, 255, 0.18); }
+  .nav.scrolled .nav-links { background: var(--marine); border-color: rgba(255, 255, 255, 0.18); }
   .nav { padding: 10px 12px 0; }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 8px 0; }
