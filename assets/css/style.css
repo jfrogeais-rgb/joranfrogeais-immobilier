@@ -1482,3 +1482,7 @@ main { display: block; }
 .guide-head .lead { max-width: 620px; margin: var(--sp-4) auto 0; }
 .article-section .faq-list { margin-top: 0; }
 .cta .lead a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== GUIDES DÉTAILLÉS (page Conseils) ===== */
+.liens-guides { list-style: none; padding: 0; margin: var(--sp-5) 0 0; display: grid; gap: var(--sp-3); }
+.liens-guides a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; font-size: 17px; }
