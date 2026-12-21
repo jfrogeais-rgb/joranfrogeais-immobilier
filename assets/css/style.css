@@ -1542,3 +1542,4 @@ picture { display: contents; }
 
 /* Liens dans les réponses de FAQ : visibles comme liens (22/12) */
 .faq-item p a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; }
+.montfort-texte a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; }
