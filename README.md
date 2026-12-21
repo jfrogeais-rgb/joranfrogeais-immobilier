@@ -1,6 +1,6 @@
 # Joran Frogeais — Conseiller immobilier Efficity
 
-Site web statique du conseiller immobilier indépendant Efficity, basé à Rennes / Betton.
+Site web statique du conseiller immobilier indépendant Efficity, basé à Montfort-sur-Meu (35160), à l'ouest de Rennes.
 
 ## Stack
 
