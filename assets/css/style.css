@@ -1526,3 +1526,7 @@ main { display: block; }
 /* Photos en <picture> (webp + jpg de repli) : la balise ne crée pas de boîte,
    les règles écrites pour "... img" s'appliquent comme avant. */
 picture { display: contents; }
+
+/* Ligne auteur et date sous le H1 des guides et des pages Montfort */
+.maj-auteur { margin: var(--sp-3) 0 0; font-size: 14px; color: var(--muted); }
+.maj-auteur a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
