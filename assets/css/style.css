@@ -1472,3 +1472,13 @@ main { display: block; }
 .montfort-communes a:hover { border-color: var(--efficity-green); color: var(--ink); }
 .article-section p.montfort-sources { font-size: 14px; color: var(--muted); }
 .montfort-article a { color: var(--marine); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ============ GUIDES VENDEUR ============
+   Pages vendre-maison-de-campagne-diagnostics, vendre-avant-d-acheter,
+   mandat-exclusif-ou-simple, mon-bien-ne-se-vend-pas : sans style inline. */
+.nav-logo-img { height: 36px; width: auto; display: block; }
+.nav-logo-img.nav-logo-img-pied { height: 30px; }
+.guide-head { display: block; text-align: center; }
+.guide-head .lead { max-width: 620px; margin: var(--sp-4) auto 0; }
+.article-section .faq-list { margin-top: 0; }
+.cta .lead a { text-decoration: underline; text-underline-offset: 3px; }
