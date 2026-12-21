@@ -165,7 +165,7 @@ ul { list-style: none; }
   border-color: rgba(255, 255, 255, 0.18);
   box-shadow: 0 10px 30px rgba(10, 20, 40, 0.22);
 }
-.nav.scrolled .nav-logo img { content: url('../photos/logo-efficity-blanc.png'); }
+.nav.scrolled .nav-logo img { content: url('../photos/logo-efficity-blanc-480.png'); }
 .nav.scrolled .nav-logo-text { color: var(--paper); }
 .nav.scrolled .nav-logo-text small { color: rgba(250, 250, 249, 0.9); }
 .nav.scrolled .nav-links a { color: rgba(250, 250, 249, 0.92); }
@@ -1498,3 +1498,7 @@ main { display: block; }
 .fil-ariane ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .fil-ariane li + li::before { content: "›"; margin-right: 6px; color: var(--muted); }
 .fil-ariane a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Photos en <picture> (webp + jpg de repli) : la balise ne crée pas de boîte,
+   les règles écrites pour "... img" s'appliquent comme avant. */
+picture { display: contents; }

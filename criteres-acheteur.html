@@ -25,6 +25,7 @@
 
 <link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+picture { display: contents; }
 /* Polices hébergées sur le site (licence SIL OFL) */
 @font-face {
   font-family: 'Source Sans 3';
@@ -456,13 +457,13 @@ input:focus, textarea:focus {
 
 <aside class="side-panel">
   <div class="side-logo">
-    <img src="assets/photos/logo-efficity-blanc.png" alt="Efficity">
+    <img width="480" height="112" src="assets/photos/logo-efficity-blanc-480.png" alt="Efficity">
   </div>
 
   <div class="side-panel-bottom">
     <div class="side-hero">
       <div class="side-photo">
-        <img src="assets/photos/joran-agent.jpg" alt="Joran Frogeais">
+        <picture><source type="image/webp" srcset="assets/photos/joran-agent-640.webp 640w, assets/photos/joran-agent-1100.webp 1100w" sizes="320px"><img src="assets/photos/joran-agent-1100.jpg" alt="Joran Frogeais" width="1100" height="880"></picture>
       </div>
       <div class="side-name">Joran Frogeais</div>
       <div class="side-role">Conseiller Immobilier Efficity</div>
@@ -496,7 +497,7 @@ input:focus, textarea:focus {
 
   <header class="header">
     <div class="efficity-svg-logo">
-      <img src="assets/photos/logo-efficity-blanc.png" alt="Efficity">
+      <img width="480" height="112" src="assets/photos/logo-efficity-blanc-480.png" alt="Efficity">
     </div>
     <div class="header-top">
       <div class="agent-photo"></div>
