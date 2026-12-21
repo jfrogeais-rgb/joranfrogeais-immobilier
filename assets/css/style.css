@@ -1539,3 +1539,6 @@ picture { display: contents; }
 
 /* Bloc de fin de page (vendre, acheter) : air entre le texte et les boutons (22/12) */
 .fin-de-page .hero-cta-row { margin-top: var(--sp-6); }
+
+/* Liens dans les réponses de FAQ : visibles comme liens (22/12) */
+.faq-item p a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; }
