@@ -41,7 +41,7 @@
   --or-photo: #8D6814;
 
   /* Typographie — Direction A : Premium éditorial */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-display: 'Playfair Display', 'Times New Roman', serif;
 
   /* Spacing */
@@ -67,6 +67,19 @@
   --sh-2: 0 4px 12px rgba(24, 48, 96, 0.08);
   --sh-3: 0 12px 32px rgba(24, 48, 96, 0.14);
 
+  /* Verre dépoli (21/12). Le verre ne sert que posé sur de la matière :
+     photo, aplat de couleur, ou le contenu qui défile sous le menu.
+     --vert-verre : --forest assombri pour que le blanc tienne 4,9:1
+     même à 90 % d'opacité sur le papier. */
+  --verre: rgba(255, 255, 255, 0.70);
+  --verre-fort: rgba(255, 255, 255, 0.86);
+  --verre-liseré: rgba(255, 255, 255, 0.65);
+  --verre-flou: blur(18px) saturate(150%);
+  --verre-ombre: 0 8px 28px rgba(24, 48, 96, 0.12), 0 1px 2px rgba(24, 48, 96, 0.06);
+  --vert-verre: rgba(46, 108, 35, 0.90);
+  --vert-verre-hover: rgba(31, 90, 20, 0.92);
+  --reflet: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+
   /* Layout */
   --max: 1240px;
   --max-narrow: 840px;
@@ -77,13 +90,12 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.6;
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'cv11', 'ss01', 'ss03';
 }
 img, svg, video { display: block; max-width: 100%; height: auto; }
 button { font-family: inherit; cursor: pointer; border: 0; background: none; }
@@ -91,47 +103,55 @@ a { color: inherit; text-decoration: none; transition: color 200ms ease; }
 ul { list-style: none; }
 
 /* ============ NAV ============ */
+/* Menu : barre de verre flottante. La bande .nav est transparente et
+   colle en haut ; c'est .nav-inner qui porte le verre. */
 .nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(250, 250, 249, 0.85);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--line);
-  transition: background 250ms ease, border-color 250ms ease;
+  padding: 12px 20px 0;
+  pointer-events: none;
 }
-/* Au défilement, la barre passe en marine (logo Efficity blanc officiel) */
-.nav.scrolled {
-  background: rgba(40, 64, 112, 0.94);
-  border-bottom-color: rgba(250, 250, 249, 0.14);
-}
-.nav.scrolled .nav-logo img { content: url('../photos/logo-efficity-blanc.png'); }
-.nav.scrolled .nav-logo-text { color: var(--paper); }
-.nav.scrolled .nav-logo-text small { color: rgba(250, 250, 249, 0.62); }
-.nav.scrolled .nav-links a { color: rgba(250, 250, 249, 0.82); }
-.nav.scrolled .nav-links a:hover,
-.nav.scrolled .nav-links a.active { color: var(--paper); }
-.nav.scrolled .nav-links a.active::after { background: var(--forest-soft); }
-.nav.scrolled .nav-links { background: var(--marine); }
-.nav.scrolled .nav-toggle { color: var(--paper); }
-.nav.scrolled .nav-cta {
-  background: var(--forest-soft) !important;
-  color: var(--marine-deep) !important;
-  box-shadow: 0 4px 14px rgba(10, 20, 40, 0.28) !important;
-}
-.nav.scrolled .nav-cta:hover {
-  background: var(--paper) !important;
-  color: var(--marine-deep) !important;
-}
+.nav-inner { pointer-events: auto; }
 .nav-inner {
+  position: relative;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 18px 32px;
+  padding: 12px 14px 12px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-5);
+  background: var(--verre);
+  -webkit-backdrop-filter: var(--verre-flou);
+  backdrop-filter: var(--verre-flou);
+  border: 1px solid var(--verre-liseré);
+  border-radius: var(--r-lg);
+  box-shadow: var(--verre-ombre);
+  transition: background 250ms ease, border-color 250ms ease;
+}
+/* Au défilement, le verre se teinte en marine (logo Efficity blanc officiel).
+   Blanc sur ce verre, posé sur le papier : 6,2:1 au pire. */
+.nav.scrolled .nav-inner {
+  background: rgba(40, 64, 112, 0.85);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 30px rgba(10, 20, 40, 0.22);
+}
+.nav.scrolled .nav-logo img { content: url('../photos/logo-efficity-blanc.png'); }
+.nav.scrolled .nav-logo-text { color: var(--paper); }
+.nav.scrolled .nav-logo-text small { color: rgba(250, 250, 249, 0.9); }
+.nav.scrolled .nav-links a { color: rgba(250, 250, 249, 0.92); }
+.nav.scrolled .nav-links a:hover,
+.nav.scrolled .nav-links a.active { color: var(--paper); }
+.nav.scrolled .nav-links a.active::after { background: var(--forest-soft); }
+.nav.scrolled .nav-toggle { color: var(--paper); }
+.nav.scrolled .nav-cta {
+  background: rgba(91, 176, 75, 0.92) !important;
+  color: var(--ink) !important;
+}
+.nav.scrolled .nav-cta:hover {
+  background: rgba(250, 250, 249, 0.92) !important;
+  color: var(--marine-deep) !important;
 }
 .nav-logo {
   display: flex;
@@ -201,16 +221,17 @@ ul { list-style: none; }
   transition: all 200ms ease !important;
   text-align: center !important;
   white-space: nowrap !important;
-  background: var(--forest) !important;
+  background: var(--vert-verre) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
   color: var(--paper) !important;
-  box-shadow: 0 4px 14px rgba(56, 124, 43, 0.26), 0 1px 2px rgba(24, 48, 96, 0.10) !important;
-  border: 0 !important;
+  box-shadow: var(--reflet), 0 4px 14px rgba(46, 108, 35, 0.24) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
 }
 .nav-cta:hover {
-  background: var(--efficity-green-deep) !important;
+  background: var(--vert-verre-hover) !important;
   color: var(--paper) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 10px 24px rgba(31, 90, 20, 0.34), 0 2px 4px rgba(24, 48, 96, 0.12) !important;
+  box-shadow: var(--reflet), 0 8px 20px rgba(31, 90, 20, 0.30) !important;
 }
 .nav-cta::after { display: none !important; }
 .nav-cta svg { width: 18px !important; height: 18px !important; flex-shrink: 0; }
@@ -229,12 +250,10 @@ ul { list-style: none; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--forest);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: var(--sp-4);
+  margin-bottom: var(--sp-3);
 }
 .eyebrow::before {
   content: '';
@@ -288,30 +307,45 @@ ul { list-style: none; }
   white-space: nowrap;
 }
 .btn svg { width: 18px; height: 18px; }
+/* Boutons en verre : la couleur à 90 %, un flou, un reflet en haut.
+   Blanc sur --vert-verre posé sur le papier : 4,9:1. */
 .btn-primary {
-  background: var(--forest);
+  background: var(--vert-verre);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
   color: var(--paper);
-  box-shadow: 0 4px 14px rgba(56, 124, 43, 0.26), 0 1px 2px rgba(24, 48, 96, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: var(--reflet), 0 4px 14px rgba(46, 108, 35, 0.22), 0 1px 2px rgba(24, 48, 96, 0.08);
 }
 .btn-primary:hover {
-  background: var(--efficity-green-deep);
+  background: var(--vert-verre-hover);
   color: var(--paper);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(31, 90, 20, 0.34), 0 2px 4px rgba(24, 48, 96, 0.12);
+  box-shadow: var(--reflet), 0 8px 20px rgba(31, 90, 20, 0.28), 0 1px 2px rgba(24, 48, 96, 0.10);
 }
-.btn-primary:active { transform: translateY(0); box-shadow: 0 2px 6px rgba(31, 90, 20, 0.28); }
+.btn-primary:active { box-shadow: var(--reflet), 0 2px 6px rgba(31, 90, 20, 0.26); }
+/* Contour en verre : blanc à 42 %, bordure marine à 55 %. Marine sur ce
+   verre posé sur le papier : 10,3:1. */
 .btn-ghost {
-  background: var(--paper);
+  background: rgba(255, 255, 255, 0.42);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
   color: var(--marine);
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 1px 3px rgba(24, 48, 96, 0.06);
+  border: 1px solid rgba(40, 64, 112, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 8px rgba(24, 48, 96, 0.06);
 }
 .btn-ghost:hover {
   border-color: var(--marine);
-  background: var(--paper-warm);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(24, 48, 96, 0.10);
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 12px rgba(24, 48, 96, 0.10);
 }
+.section-dark .btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--paper);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.btn:focus-visible,
+.btn-link:focus-visible,
+.nav-links a:focus-visible { outline: 3px solid var(--marine); outline-offset: 3px; }
 .btn-link {
   display: inline-flex;
   align-items: center;
@@ -379,18 +413,20 @@ ul { list-style: none; }
   position: absolute;
   bottom: 14px;
   left: 14px;
-  background: rgba(250, 250, 249, 0.95);
-  backdrop-filter: blur(20px);
-  padding: 8px 12px;
-  border-radius: 100px;
+  background: var(--verre-fort);
+  -webkit-backdrop-filter: var(--verre-flou);
+  backdrop-filter: var(--verre-flou);
+  border: 1px solid var(--verre-liseré);
+  padding: 9px 14px;
+  border-radius: var(--r-md);
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 2px 8px rgba(24, 48, 96, 0.12);
+  box-shadow: var(--reflet), 0 6px 18px rgba(10, 20, 40, 0.22);
 }
 .hero-card-text {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--ink);
   white-space: nowrap;
@@ -473,16 +509,16 @@ ul { list-style: none; }
 }
 
 /* ============ FEATURES / VALEURS ============ */
+/* Les piliers se lisent comme un texte en colonnes, avec un filet au-dessus :
+   ni carte, ni pastille d'icône. */
 .features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--sp-5);
+  gap: var(--sp-6);
 }
 .feature {
-  background: var(--paper);
-  padding: var(--sp-6);
-  border-radius: var(--r-lg);
-  border: 1px solid var(--line);
+  padding-top: var(--sp-4);
+  border-top: 2px solid var(--marine);
 }
 /* .feature n'est pas cliquable : pas d'effet de survol.
    Un element qui bouge sous la souris promet une action qui n'existe pas. */
@@ -653,19 +689,15 @@ ul { list-style: none; }
   margin-top: var(--sp-7);
   padding-top: var(--sp-6);
   border-top: 1px solid rgba(250, 250, 249, 0.1);
-  text-align: center;
 }
 .partners-label {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: rgba(250, 250, 249, 0.62);
-  margin-bottom: var(--sp-4);
+  font-size: 14px;
+  color: rgba(250, 250, 249, 0.75);
+  margin-bottom: var(--sp-3);
 }
 .partners-list {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--sp-5);
   font-size: 14px;
   font-weight: 500;
@@ -673,16 +705,16 @@ ul { list-style: none; }
 }
 
 /* ============ CTA SECTION ============ */
+/* Appel final aligné à gauche, comme le reste des sections. */
 .cta {
   padding: var(--sp-9) 32px;
-  text-align: center;
 }
 .cta-inner {
-  max-width: 720px;
+  max-width: var(--max);
   margin: 0 auto;
 }
-.cta h2 { margin-bottom: var(--sp-4); }
-.cta p { margin-bottom: var(--sp-6); }
+.cta h2 { margin-bottom: var(--sp-4); max-width: 720px; }
+.cta p { margin-bottom: var(--sp-6); max-width: 640px; }
 .cta-meta {
   margin-top: var(--sp-5);
   font-size: 14px;
@@ -719,10 +751,8 @@ ul { list-style: none; }
   max-width: 320px;
 }
 .footer h4 {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--paper);
   margin-bottom: var(--sp-4);
 }
@@ -776,10 +806,8 @@ ul { list-style: none; }
     left: 0;
     right: 0;
     flex-direction: column;
-    background: var(--paper);
     padding: var(--sp-5);
     gap: var(--sp-4);
-    border-bottom: 1px solid var(--line);
     align-items: stretch;
   }
   .nav-links.open { display: flex; }
@@ -808,11 +836,9 @@ ul { list-style: none; }
 .form-section { margin-bottom: var(--sp-6); }
 .form-section h3 {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+  color: var(--marine);
   margin-bottom: var(--sp-4);
   padding-bottom: var(--sp-3);
   border-bottom: 1px solid var(--line);
@@ -907,17 +933,18 @@ ul { list-style: none; }
   position: absolute;
   top: 12px;
   left: 12px;
-  padding: 4px 10px;
-  border-radius: 100px;
-  background: rgba(250, 250, 249, 0.95);
-  backdrop-filter: blur(8px);
-  font-size: 11px;
+  padding: 5px 11px;
+  border-radius: var(--r-sm);
+  background: var(--verre-fort);
+  -webkit-backdrop-filter: var(--verre-flou);
+  backdrop-filter: var(--verre-flou);
+  border: 1px solid var(--verre-liseré);
+  box-shadow: var(--reflet), 0 4px 12px rgba(10, 20, 40, 0.18);
+  font-size: 13px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--forest);
+  color: var(--efficity-green-deep);
 }
-.bien-status.under-offer { color: #b45309; }
+.bien-status.under-offer { color: #92400e; }
 .bien-body { padding: var(--sp-5); flex: 1; display: flex; flex-direction: column; }
 .bien-price {
   font-family: var(--font-display);
@@ -1040,14 +1067,12 @@ ul { list-style: none; }
 }
 .article-card-tag {
   display: inline-block;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--marine);
   background: var(--marine-mute);
-  padding: 4px 10px;
-  border-radius: 100px;
+  padding: 3px 10px;
+  border-radius: var(--r-sm);
   margin-bottom: var(--sp-4);
 }
 .article-card h3 {
@@ -1131,11 +1156,9 @@ ul { list-style: none; }
   background: var(--paper);
 }
 .toc h4 {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+  color: var(--marine);
   margin-bottom: var(--sp-3);
 }
 .toc ul { display: grid; gap: 8px; }
@@ -1208,13 +1231,14 @@ ul { list-style: none; }
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(250, 250, 249, 0.95);
-  backdrop-filter: blur(20px);
-  border-top: 1px solid var(--line);
+  background: var(--verre);
+  -webkit-backdrop-filter: var(--verre-flou);
+  backdrop-filter: var(--verre-flou);
+  border-top: 1px solid var(--verre-liseré);
   padding: 12px 16px;
   z-index: 99;
   gap: 8px;
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 -6px 20px rgba(24, 48, 96, 0.10);
 }
 .mobile-cta a { flex: 1; padding: 12px; font-size: 14px; justify-content: center; }
 .mobile-cta a.btn-primary { flex: 1.4; }
@@ -1246,7 +1270,7 @@ ul { list-style: none; }
   margin: 0 auto var(--sp-4);
 }
 .contact-quick-icon svg { width: 24px; height: 24px; }
-.contact-quick-card h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+.contact-quick-card h3 { font-size: 15px; color: var(--muted-strong); font-weight: 600; margin-bottom: 8px; }
 .contact-quick-card .big {
   font-family: var(--font-display);
   font-size: 22px;
@@ -1275,7 +1299,7 @@ ul { list-style: none; }
 
 /* FAQ (vendre/acheter) */
 .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 760px; margin: var(--sp-6) auto 0; }
-.faq-item { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; transition: box-shadow .2s; }
+.faq-item { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); padding: 18px 22px; transition: box-shadow .2s; }
 .faq-item:hover { box-shadow: 0 6px 20px rgba(24,48,96,.09); }
 .faq-item summary:focus-visible { outline: 3px solid var(--marine); outline-offset: 4px; }
 .faq-item summary { font-weight: 600; font-size: 16px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--marine); }
@@ -1307,19 +1331,59 @@ ul { list-style: none; }
   .nav-links {
     display: none;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 8px);
     left: 0;
     right: 0;
     flex-direction: column;
-    background: var(--paper);
+    background: var(--verre-fort);
+    -webkit-backdrop-filter: var(--verre-flou);
+    backdrop-filter: var(--verre-flou);
     padding: var(--sp-5);
     gap: var(--sp-4);
-    border-bottom: 1px solid var(--line);
+    border: 1px solid var(--verre-liseré);
+    border-radius: var(--r-lg);
+    box-shadow: var(--verre-ombre);
     align-items: stretch;
   }
+  .nav.scrolled .nav-links { background: rgba(40, 64, 112, 0.92); border-color: rgba(255, 255, 255, 0.18); }
+  .nav { padding: 10px 12px 0; }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 8px 0; }
 }
 @media (min-width: 1101px) and (max-width: 1280px) {
   .nav-links { gap: var(--sp-5); }
 }
+
+/* ============ LIEN SECONDAIRE A CÔTÉ D'UN BOUTON ============
+   Une action principale par bloc : la seconde devient un lien. */
+.hero-cta-row { align-items: center; }
+.hero-cta-row .btn-link { margin-left: var(--sp-3); }
+
+/* ============ VERRE : REPLI SANS BACKDROP-FILTER ============
+   Sans flou, un verre translucide laisse passer le texte du dessous :
+   on revient à des aplats pleins, mêmes couleurs. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-inner, .nav-links, .hero-card, .bien-status, .mobile-cta { background: var(--paper); }
+  .nav.scrolled .nav-inner, .nav.scrolled .nav-links { background: var(--marine); }
+  .btn-primary, .nav-cta { background: var(--forest) !important; }
+  .btn-primary:hover, .nav-cta:hover { background: var(--efficity-green-deep) !important; }
+  .nav.scrolled .nav-cta { background: var(--forest-soft) !important; }
+  .btn-ghost { background: var(--paper); }
+  .section-dark .btn-ghost { background: transparent; }
+}
+
+/* ============ LIEN D'ÉVITEMENT ============
+   Premier arrêt du clavier : saute le menu, mène au contenu principal. */
+main { display: block; }
+.lien-evitement {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--marine);
+  color: var(--paper);
+  font-weight: 600;
+  border-radius: var(--r-sm);
+}
+.lien-evitement:focus { top: 12px; outline: 3px solid var(--efficity-yellow); outline-offset: 2px; }

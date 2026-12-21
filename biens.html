@@ -24,7 +24,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--sp-6); justify-content: center; }
@@ -42,7 +42,7 @@
 }
 .filter-chip:hover { border-color: var(--efficity-green); color: var(--ink); }
 .filter-chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.biens-count { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: var(--sp-5); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
+.biens-count { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: var(--sp-5); font-weight: 500; }
 .bien-photo .placeholder { display: grid; place-items: center; height: 100%; color: var(--efficity-green); }
 .bien-photo .placeholder svg { width: 48px; height: 48px; }
 
@@ -122,6 +122,7 @@
 </script>
 </head>
 <body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
 <nav class="nav"><div class="nav-inner">
   <a href="/" class="nav-logo"><img src="assets/photos/logo-efficity-color.png" alt="Efficity" style="height:36px;width:auto;display:block;"><span class="nav-logo-text">Joran Frogeais<small>Conseiller Efficity · Bretagne</small></span></a>
@@ -137,12 +138,12 @@
     <a href="/estimation" class="nav-cta">Estimation gratuite<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
   </div>
 </div></nav>
+<main id="contenu">
 
 <section class="section">
   <div class="section-inner">
     <div class="section-head reveal">
       <div class="section-head-text">
-        <span class="eyebrow">Catalogue</span>
         <h1 class="h-section">Mes biens <em>à vendre</em></h1>
         <p class="lead">Tous les biens que je commercialise actuellement à Rennes et alentours. Mise à jour automatique depuis mon CRM.</p>
       </div>
@@ -173,7 +174,6 @@
   <div class="section-inner">
     <div class="section-head reveal">
       <div class="section-head-text">
-        <span class="eyebrow">Déjà vendus</span>
         <h2 class="h-section" id="vendusTitre">Ce que j'ai vendu.</h2>
       </div>
       <a href="/estimation" class="btn-link">
@@ -194,6 +194,7 @@
   </div>
 </section>
 
+</main>
 <footer class="footer"><div class="footer-inner">
   <div class="footer-brand">
     <div class="nav-logo"><img src="assets/photos/logo-efficity-blanc.png" alt="Efficity" style="height:30px;width:auto;display:block;"><span class="nav-logo-text">Joran Frogeais<small>Conseiller Efficity · Bretagne</small></span></div>
