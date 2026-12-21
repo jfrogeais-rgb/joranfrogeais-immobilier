@@ -1389,3 +1389,16 @@ main { display: block; }
   border-radius: var(--r-sm);
 }
 .lien-evitement:focus { top: 12px; outline: 3px solid var(--efficity-yellow); outline-offset: 2px; }
+
+/* ============ PAGES ESTIMER ============
+   estimer-maison-avec-terrain, estimer-terrain-constructible, et le paragraphe
+   de liens ajouté aux pages communes. Remplace les style="" des autres pages. */
+.logo-nav { height: 36px; width: auto; display: block; }
+.logo-pied { height: 30px; width: auto; display: block; }
+.estimer-tete { display: block; text-align: center; }
+.estimer-tete .eyebrow { display: inline-flex; }
+.estimer-tete .lead { max-width: 620px; margin: var(--sp-4) auto 0; }
+.liens-estimer { margin-top: var(--sp-5); font-size: 15px; line-height: 1.6; color: var(--muted-strong); }
+.liens-estimer a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; }
+.estimer-article .article-section a { color: var(--marine); text-decoration: underline; text-underline-offset: 3px; }
+.estimer-article .article-section a:hover { color: var(--forest); }
