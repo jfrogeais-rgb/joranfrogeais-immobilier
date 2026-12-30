@@ -156,35 +156,9 @@ main > .section { padding-top: 84px; padding-bottom: 84px; }
 .communes .commune-toutes a { background: none; box-shadow: inset 0 0 0 2px var(--marine); }
 .communes .commune-toutes a:hover { background: var(--marine); }
 
-.vue { margin: 0; position: relative; display: flex; flex-direction: column; }
-.vue-cadre { position: relative; display: block; overflow: hidden; border-radius: 28px; background: var(--marine-pale); }
-.vue-cadre img { width: 100%; height: 100%; object-fit: cover; }
-.vue-grande .vue-cadre { aspect-ratio: 3 / 2; border-radius: 32px; }
+/* Les photos de communes (.vue) sont dans style.css, partagées avec la page Estimation par commune. */
 .parallaxe-media { position: absolute; left: 0; right: 0; top: -7%; height: 114%; will-change: transform; }
-.vue-petite .vue-cadre { aspect-ratio: 4 / 3; }
-.vue-nom {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  padding: 8px 18px;
-  border-radius: 14px;
-  background: rgba(250, 250, 249, 0.84);
-  -webkit-backdrop-filter: var(--verre-flou);
-  backdrop-filter: var(--verre-flou);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 10px 24px rgba(8, 16, 34, 0.28);
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: var(--marine-deep);
-}
-.vue-grande .vue-nom { left: 22px; bottom: 22px; font-size: 26px; }
-.vue-cadre:focus-visible { outline: 3px solid var(--marine); outline-offset: 4px; }
-.vue figcaption { padding: 10px 4px 0; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
-.vue figcaption a { text-decoration: underline; text-underline-offset: 3px; }
-.vues { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.vues { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 
 /* ---------- Ce que ça change ---------- */
 .deux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); gap: 24px; align-items: stretch; }

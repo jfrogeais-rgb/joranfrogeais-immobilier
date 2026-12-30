@@ -148,7 +148,8 @@ html.glisse main > :is(.section, .cta) { background-color: transparent; }
      de chaque page (<style>@view-transition…</style>) : lue ici, Chrome la découvre parfois
      trop tard. Elle reste ici en secours, le temps que toutes les pages l'aient. */
   @view-transition { navigation: auto; }
-  .nav { view-transition-name: menu; }
+  /* Sur .nav, ce nom coupait le flou de .nav-inner (le flou ne voit que ce que contient l'élément nommé). */
+  .nav-inner { view-transition-name: menu; }
   ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
   ::view-transition-new(root) { animation: m-fondu-entree 340ms var(--m-ease-out) both; mix-blend-mode: normal; }
   ::view-transition-group(menu) { animation-duration: 340ms; animation-timing-function: var(--m-ease-in-out); }

@@ -1,2 +1,30 @@
 # Le README du dépôt décrit la technique du site : il n'a rien à faire en ligne.
 /README.md / 301
+
+# Communes qui n'ont plus de page (30/12/2026) : le formulaire s'ouvre avec la commune et le type déjà remplis.
+/estimation-appartement-breal-sous-montfort /estimation?type=appartement&commune=breal-sous-montfort 301
+/estimation-appartement-chavagne /estimation?type=appartement&commune=chavagne 301
+/estimation-appartement-l-hermitage /estimation?type=appartement&commune=l-hermitage 301
+/estimation-appartement-le-rheu /estimation?type=appartement&commune=le-rheu 301
+/estimation-appartement-mordelles /estimation?type=appartement&commune=mordelles 301
+/estimation-appartement-pace /estimation?type=appartement&commune=pace 301
+/estimation-appartement-saint-gilles /estimation?type=appartement&commune=saint-gilles 301
+/estimation-appartement-vezin-le-coquet /estimation?type=appartement&commune=vezin-le-coquet 301
+/estimation-maison-breal-sous-montfort /estimation?type=maison&commune=breal-sous-montfort 301
+/estimation-maison-chavagne /estimation?type=maison&commune=chavagne 301
+/estimation-maison-cintre /estimation?type=maison&commune=cintre 301
+/estimation-maison-l-hermitage /estimation?type=maison&commune=l-hermitage 301
+/estimation-maison-la-chapelle-chaussee /estimation?type=maison&commune=la-chapelle-chaussee 301
+/estimation-maison-la-chapelle-des-fougeretz /estimation?type=maison&commune=la-chapelle-des-fougeretz 301
+/estimation-maison-la-chapelle-thouarault /estimation?type=maison&commune=la-chapelle-thouarault 301
+/estimation-maison-le-rheu /estimation?type=maison&commune=le-rheu 301
+/estimation-maison-le-verger /estimation?type=maison&commune=le-verger 301
+/estimation-maison-montauban-de-bretagne /estimation?type=maison&commune=montauban-de-bretagne 301
+/estimation-maison-montgermont /estimation?type=maison&commune=montgermont 301
+/estimation-maison-mordelles /estimation?type=maison&commune=mordelles 301
+/estimation-maison-pace /estimation?type=maison&commune=pace 301
+/estimation-maison-pleine-fougeres /estimation?type=maison&commune=pleine-fougeres 301
+/estimation-maison-plelan-le-grand /estimation?type=maison&commune=plelan-le-grand 301
+/estimation-maison-pleumeleuc /estimation?type=maison&commune=pleumeleuc 301
+/estimation-maison-saint-gilles /estimation?type=maison&commune=saint-gilles 301
+/estimation-maison-vezin-le-coquet /estimation?type=maison&commune=vezin-le-coquet 301
