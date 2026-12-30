@@ -30,8 +30,11 @@ window.JFBiens = (function () {
     const o = options || {};
     const st = getStatus(b.statut_label);
     let photo = escUrl(b.photo);
+    const lien = escUrl(b.efficity_url) || PROFIL;
+    // Sans annonce rapprochée, le lien mène à la page Efficity de Joran : le libellé le dit.
+    const versProfil = lien.replace(/\/$/, '') === PROFIL;
     if (o.vignette) photo = photo.replace('/photos/s/', '/photos/xs/');
-    return `<a href="${escUrl(b.efficity_url) || PROFIL}" target="_blank" rel="noopener" class="bien-card${o.classe ? ' ' + o.classe : ''}">
+    return `<a href="${lien}" target="_blank" rel="noopener" class="bien-card${o.classe ? ' ' + o.classe : ''}">
       <div class="bien-photo">
         ${photo ? `<img src="${photo}" alt="${esc(b.type_bien)} ${esc(b.ville)}" loading="lazy" decoding="async">` : placeholder}
         <span class="bien-status ${st.cls}">${esc(st.label)}</span>
@@ -41,7 +44,7 @@ window.JFBiens = (function () {
         <div class="bien-title">${esc(b.type_bien) || 'Bien'}${b.ville ? ' · ' + esc(b.ville) : ''}</div>
         <div class="bien-meta">
           ${b.surface ? `<span class="bien-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>${esc(b.surface)} m²</span>` : ''}
-          <span class="bien-meta-item bien-lien">Voir la fiche</span>
+          <span class="bien-meta-item bien-lien">${versProfil ? 'Voir ma page Efficity' : 'Voir la fiche'}</span>
         </div>
       </div>
     </a>`;
