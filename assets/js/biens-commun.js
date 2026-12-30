@@ -50,10 +50,15 @@ window.JFBiens = (function () {
     </a>`;
   };
 
+  // Vitrine locale : les biens d'Ille-et-Vilaine avec photo, puis les autres avec photo, puis ceux sans photo.
+  // Le code postal est dans l'adresse de l'annonce. À rang égal, l'ordre reçu ne change pas.
+  const rang = (b) => !escUrl(b.photo) ? 2 : /_35\d{3}_/.test(b.efficity_url || '') ? 0 : 1;
+  const ranger = (liste) => liste.slice().sort((a, b) => rang(a) - rang(b));
+
   const lire = () => fetch(API_URL).then(r => r.json()).then(data => {
     if (!data || !Array.isArray(data.mandats)) throw new Error(data && data.erreur ? data.erreur : 'reponse inattendue');
     return data;
   });
 
-  return { PROFIL, esc, escUrl, formatPrice, getStatus, carte, lire };
+  return { PROFIL, esc, escUrl, formatPrice, getStatus, carte, lire, ranger };
 })();

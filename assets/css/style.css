@@ -197,14 +197,8 @@ ul { list-style: none; }
   color: var(--paper);
 }
 .nav-logo { display: flex; align-items: center; gap: 14px; }
-/* Logo blanc officiel d'Efficity sur le marine, à la place du logo couleur des pages. */
-.nav .nav-logo img {
-  content: url('../photos/logo-efficity-blanc-480.png');
-  height: 31px !important;
-  width: auto !important;
-  aspect-ratio: 480 / 112;
-  flex: none;
-}
+/* « efficity by Joran Frogeais » : les fichiers de Joran, « by » replacé (controle/corrections/logo.py). */
+.nav .nav-logo img { height: 31px; width: auto; aspect-ratio: 918 / 120; flex: none; }
 .nav-logo-text { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; line-height: 1.2; color: var(--paper); white-space: nowrap; }
 .nav-logo-text small { display: block; color: rgba(250, 250, 249, 0.82); font-weight: 400; font-size: 13.5px; letter-spacing: 0; }
 .nav-links { display: flex; align-items: center; gap: 22px; margin-left: auto; }
@@ -676,7 +670,7 @@ ul { list-style: none; }
   margin-bottom: var(--sp-8);
 }
 /* Une seule taille de logo au pied, quel que soit le balisage de la page (il était étiré sur certaines). */
-.footer .nav-logo img { height: 30px !important; width: auto !important; aspect-ratio: 480 / 112; flex: none; }
+.footer .nav-logo img { height: 31px; width: auto; aspect-ratio: 918 / 120; flex: none; }
 .footer-brand .nav-logo-mark { background: var(--gold); color: var(--marine-deep); }
 .footer-brand .nav-logo-text { color: var(--paper); }
 .footer-brand .nav-logo-text small { color: rgba(250, 250, 249, 0.78); }
@@ -1317,13 +1311,12 @@ ul { list-style: none; }
 @media (min-width: 1181px) and (max-width: 1290px) { .nav-links { gap: 16px; } }
 @media (min-width: 1181px) and (max-width: 1499px) { .nav-links:has(> :nth-child(9)) { gap: 15px; } }
 @media (max-width: 480px) {
-  .nav .nav-logo img { height: 25px !important; }
-  .nav-logo { gap: 10px; }
+  .nav .nav-logo img { height: 28px; }
   .nav .nav-logo-text { font-size: 16px; }
   .nav .nav-logo-text small { display: none; }
 }
-@media (max-width: 389px) { .nav .nav-logo img { height: 21px !important; } .nav-logo { gap: 8px; } .nav .nav-logo-text { font-size: 15px; } }
-@media (max-width: 350px) { .nav .nav-logo-text { display: none; } }
+@media (max-width: 389px) { .nav .nav-logo img { height: 24px; } }
+@media (max-width: 350px) { .nav .nav-logo img { height: 20px; } }
 
 /* ============ LIEN SECONDAIRE A CÔTÉ D'UN BOUTON ============
    Une action principale par bloc : la seconde devient un lien. */
