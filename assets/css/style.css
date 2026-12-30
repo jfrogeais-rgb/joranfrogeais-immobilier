@@ -898,6 +898,8 @@ ul { list-style: none; }
 .bien-meta-item svg { width: 17px; height: 17px; color: var(--forest); }
 .bien-lien { margin-left: auto; font-weight: 600; color: var(--marine); text-decoration: underline; text-underline-offset: 4px; }
 .bien-price, .step-num, .hero-tel { font-variant-numeric: lining-nums; }
+.biens-note { margin-top: var(--sp-5); font-size: 15px; line-height: 1.55; color: var(--muted); }
+.biens-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .biens-loading,
 .biens-empty {
   text-align: center;
