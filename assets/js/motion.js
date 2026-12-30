@@ -30,13 +30,14 @@
         if (noeud.nodeType === 1) { if (noeud.nodeName !== 'BR') parcourir(noeud); return; }
         if (noeud.nodeType !== 3) return;
         var frag = document.createDocumentFragment();
-        noeud.nodeValue.split(/(\s+)/).forEach(function (part) {
+        // L'espace insécable reste dans le mot : « Google ? » ne se coupe pas.
+        noeud.nodeValue.split(/([ \t\r\n]+)/).forEach(function (part) {
           if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          if (/^[ \t\r\n]+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
           var masque = document.createElement('span'), interieur = document.createElement('span');
           masque.className = 'mot'; masque.setAttribute('aria-hidden', 'true');
           interieur.className = 'mot__int'; interieur.textContent = part;
-          interieur.style.transitionDelay = Math.min(n++ * 30, 600) + 'ms'; // règle 3 : 30 ms d'un mot à l'autre
+          interieur.style.transitionDelay = Math.min(n++ * 35, 600) + 'ms';
           masque.appendChild(interieur); frag.appendChild(masque);
         });
         parent.replaceChild(frag, noeud);
@@ -50,44 +51,89 @@
     return true;
   }
 
+  /* ----- Ce qui se révèle ----- */
   var cibles = [];
   // Titres hors écran au chargement seulement : ceux qu'on voit déjà ne bougent pas.
-  tous('h1.h-display, h1.h-section, h2.h-section').forEach(function (h) {
-    if (h.closest('nav, footer, form') || aLEcran(h)) return;
+  tous('main h1.h-display, main h1.h-section, main h2.h-section').forEach(function (h) {
+    if (h.closest('form') || aLEcran(h)) return;
     if (decouper(h)) cibles.push(h);
   });
+  // Blocs des pages communes qui n'ont pas de classe pour cela : cadres marine et lignes de liste.
+  tous('main .section-dark > .section-inner').forEach(function (el) { if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', 'cadre'); });
+  tous('main .faq-item, main .secteur-liste li, main .montfort-communes li, main .liens-guides li, main .article-card, main .testimonial, main .callout').forEach(function (el) { el.classList.add('reveal'); });
+  tous('main .photo-commune').forEach(function (el) { el.setAttribute('data-reveal', 'image'); });
+  // Une ligne qui apparaît seule suffit : la liste qui la contient ne s'anime pas en plus.
   tous('.reveal, [data-reveal]').forEach(function (el) { cibles.push(el); });
 
-  /* ----- Images de contenu : elles montent sous leur cadre ----- */
-  tous('main img, section img, article img').forEach(function (img) {
-    if (img.closest('nav, footer, .nav-logo, form') || img.closest('.hero-visual')) return;
-    var cadre = img.parentNode, r = img.getBoundingClientRect(), rc = cadre.getBoundingClientRect();
-    if (r.width < 160 || r.height < 120) return;
-    if (cadre.children.length === 1 && Math.abs(rc.width - r.width) < 3 && Math.abs(rc.height - r.height) < 3) cadre.classList.add('motion-cadre');
-    img.classList.add('motion-img');
-    cibles.push(img);
+  // Images de contenu des autres pages : dévoilées dans leur cadre.
+  tous('main img').forEach(function (img) {
+    if (img.closest('nav, form, .hero-visual, .profile-photo, .side-panel, .header, [data-reveal="image"]')) return;
+    var cadre = img.parentNode.nodeName === 'PICTURE' ? img.parentNode.parentNode : img.parentNode;
+    var r = img.getBoundingClientRect(), rc = cadre.getBoundingClientRect();
+    if (r.width < 160 || r.height < 120 || cadre.classList.contains('reveal')) return;
+    if (Math.abs(rc.width - r.width) < 6 && Math.abs(rc.height - r.height) < 6) cadre.setAttribute('data-reveal', 'image');
+    else { img.classList.add('reveal'); cadre = img; }
+    cibles.push(cadre);
   });
 
-  function reveler(el) { el.classList.add('is-in'); }
-  var aObserver = [];
-  cibles.forEach(function (el) { if (aLEcran(el)) reveler(el); else aObserver.push(el); });
+  // Une fois l'élément posé, on retire son retard : sinon il ralentirait aussi le survol.
+  function reveler(el) {
+    if (el.classList.contains('is-in')) return;
+    el.classList.add('is-in');
+    setTimeout(function () { el.style.transitionDelay = ''; }, 1500);
+  }
+  function aUneImage(el) { return el.getAttribute('data-reveal') === 'image' ? el.querySelector('img') : null; }
+  // Une photo ne se dévoile qu'une fois chargée (1,5 s d'attente au plus) : jamais un cadre vide.
+  function quandPrete(el) {
+    var img = aUneImage(el);
+    if (!img || img.complete) { reveler(el); return; }
+    var suite = function () { reveler(el); };
+    img.addEventListener('load', suite, { once: true });
+    img.addEventListener('error', suite, { once: true });
+    setTimeout(suite, 1500);
+  }
 
-  var aRepondu = false;
-  // Règle 3 : ce qui entre à l'écran au même instant part en cascade, 30 ms d'écart.
+  var aRepondu = false, aObserver = [];
+  // Ce qui entre à l'écran au même instant part en cascade, 70 ms d'écart, dans l'ordre du document.
   var obs = new IntersectionObserver(function (entrees) {
     aRepondu = true;
     var lot = entrees.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
     lot.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
     lot.forEach(function (el, i) {
-      if (!el.classList.contains('titre-decoupe')) el.style.transitionDelay = Math.min(i * 30, 240) + 'ms';
-      reveler(el); obs.unobserve(el);
+      if (!el.classList.contains('titre-decoupe') && !aUneImage(el)) el.style.transitionDelay = Math.min(i * 70, 420) + 'ms';
+      obs.unobserve(el); quandPrete(el);
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  }, { rootMargin: '0px 0px -9% 0px', threshold: 0.1 });
+  // Masquée par clip-path, une photo « lazy » ne se charge pas à l'approche : on la demande 700 px avant.
+  var approche = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.querySelector('img').loading = 'eager'; approche.unobserve(e.target);
+    });
+  }, { rootMargin: '700px 0px 700px 0px' });
 
+  function suivre(els) {
+    var attente = [];
+    els.forEach(function (el) { if (aLEcran(el)) reveler(el); else attente.push(el); });
+    aObserver = aObserver.concat(attente);
+    return attente;
+  }
+  function observer(els) { els.forEach(function (el) { obs.observe(el); if (aUneImage(el)) approche.observe(el); }); }
+
+  var premiers = suivre(cibles);
   doc.classList.add('motion');
-  // Safari iOS n'applique :active (appui, règle 4) que si la page écoute le toucher.
+  // Safari iOS n'applique :active (appui) que si la page écoute le toucher.
   document.addEventListener('touchstart', function () {}, { passive: true });
-  aObserver.forEach(function (el) { obs.observe(el); });
+  observer(premiers);
+
+  /* Contenu arrivé après coup (biens lus sur /api/biens) : même traitement. */
+  document.addEventListener('jf:ajout', function (e) {
+    var neufs = tous('.reveal, [data-reveal]', e.target).filter(function (el) { return cibles.indexOf(el) < 0; });
+    cibles = cibles.concat(neufs);
+    observer(suivre(neufs));
+    if (centre) tous(AU_CENTRE, e.target).forEach(function (el) { centre.observe(el); });
+    majListes(); auDefilement();
+  });
 
   function toutReveler() { cibles.forEach(reveler); }
   // Filet de sécurité : à 2,5 s, ce qui est à l'écran ou au-dessus est révélé ;
@@ -114,22 +160,6 @@
   }, { passive: true });
   if (location.hash) setTimeout(revelerDepasses, 0);
 
-  /* ----- Menu mobile : il retourne vers son bouton (règles 11 et 13) ----- */
-  var menu = document.querySelector('.nav-links'), bouton = document.querySelector('.nav-toggle');
-  if (menu && bouton && 'MutationObserver' in window) {
-    var minuteur = 0;
-    new MutationObserver(function (m) {
-      var etaitOuvert = m.some(function (x) { return /(^|\s)open(\s|$)/.test(x.oldValue || ''); });
-      var ouvert = menu.classList.contains('open');
-      // Toucher à la classe seulement si elle change : sinon l'observateur se relance sans fin.
-      if (ouvert) { if (menu.classList.contains('motion-ferme')) menu.classList.remove('motion-ferme'); clearTimeout(minuteur); return; }
-      if (!etaitOuvert || getComputedStyle(bouton).display === 'none') return;
-      menu.classList.add('motion-ferme');
-      clearTimeout(minuteur);
-      minuteur = setTimeout(function () { menu.classList.remove('motion-ferme'); }, 180);
-    }).observe(menu, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
-  }
-
   /* ----- FAQ : la réponse remonte vers sa question avant de se fermer ----- */
   tous('details.faq-item').forEach(function (d) {
     var question = d.querySelector('summary');
@@ -138,9 +168,37 @@
       if (!d.open || d.classList.contains('motion-ferme')) return;
       e.preventDefault();
       d.classList.add('motion-ferme');
-      setTimeout(function () { d.open = false; d.classList.remove('motion-ferme'); }, 160);
+      setTimeout(function () { d.open = false; d.classList.remove('motion-ferme'); }, 200);
     });
   });
+
+  /* ----- Lumière du verre : position du curseur donnée à la surface survolée et à celle qui la contient ----- */
+  var SURFACES = '.lumiere, .step, .trust-card, .article-card, .bien-card, .faq-item, .contact-quick-card, .testimonial, .cta-inner, .section-dark > .section-inner';
+  var AU_CENTRE = '.lumiere:not(.cadre-marine), .step, .trust-card, .article-card, .bien-card, .contact-quick-card, .testimonial, .zoom';
+  var centre = null;
+  if (ordinateur) {
+    var souris = null;
+    document.addEventListener('pointermove', function (e) {
+      if (souris) { souris = e; return; }
+      souris = e;
+      requestAnimationFrame(function () {
+        var ev = souris, el = ev.target && ev.target.closest ? ev.target.closest(SURFACES) : null;
+        souris = null;
+        while (el) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (ev.clientX - r.left).toFixed(0) + 'px');
+          el.style.setProperty('--my', (ev.clientY - r.top).toFixed(0) + 'px');
+          el = el.parentElement ? el.parentElement.closest(SURFACES) : null;
+        }
+      });
+    }, { passive: true });
+  } else {
+    // Au doigt : la carte qui traverse le milieu de l'écran prend la lumière à la place du survol.
+    centre = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) { e.target.classList.toggle('au-centre', e.isIntersecting); });
+    }, { rootMargin: '-42% 0px -42% 0px' });
+    tous(AU_CENTRE).forEach(function (el) { centre.observe(el); });
+  }
 
   /* ----- Défilement doux (ordinateur seulement, jamais au doigt, pas dans le tunnel) ----- */
   var lenis = null;
@@ -156,11 +214,11 @@
       var a = e.target.closest && e.target.closest('a[href^="#"]');
       if (!a || a.getAttribute('href').length < 2) return;
       var cible = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
-      if (!cible) return;
+      if (!cible || a.classList.contains('lien-evitement')) return; // le lien d'évitement garde son saut et son focus
       e.preventDefault();
       var marge = parseFloat(getComputedStyle(cible).scrollMarginTop) || 0;
       var nav = document.querySelector('.nav');
-      if (!marge && nav) marge = nav.offsetHeight + 16;
+      if (!marge && nav) marge = nav.offsetHeight + 24;
       lenis.scrollTo(cible, { offset: -marge });
       if (history.pushState) history.pushState(null, '', a.getAttribute('href'));
     });
@@ -172,26 +230,63 @@
     document.head.appendChild(s);
   }
 
-  /* ----- Parallaxe légère du portrait d'accueil (ordinateur, écran large) ----- */
-  var parallaxes = (ordinateur && window.innerWidth >= 961) ? tous('.hero-visual > img') : [];
-  parallaxes = parallaxes.filter(function (img) { return getComputedStyle(img.parentNode).overflow === 'hidden'; });
-  parallaxes.forEach(function (img) { img.classList.add('motion-parallaxe'); });
-  var prevu = false;
-  function image() {
-    prevu = false;
-    var h = vh();
-    parallaxes.forEach(function (img) {
-      var r = img.parentNode.getBoundingClientRect();
+  /* ----- Fond par section et parallaxe : ordinateur, tablette et téléphone -----
+     data-vitesse="haut" : la carte du nom part plus vite que la photo.
+     data-vitesse="16"   : décalage maximal, en pixels.
+     data-parallaxe      : la photo glisse dans son cadre. */
+  tous('.hero-visual .hero-card').forEach(function (el) { if (!el.hasAttribute('data-vitesse')) el.setAttribute('data-vitesse', 'haut'); });
+  var sections = [], vitesses = [], medias = [];
+  function themeDe(el) {
+    if (el.hasAttribute('data-theme')) return el.getAttribute('data-theme');
+    return el.classList.contains('section-warm') ? 'sable' : 'papier';
+  }
+  function majListes() {
+    sections = tous('main > .section:not([hidden]), main > .cta:not([hidden])');
+    vitesses = tous('[data-vitesse]');
+    medias = tous('[data-parallaxe] > .parallaxe-media');
+  }
+  majListes();
+  var themeCourant = '';
+  function majTheme() {
+    var milieu = vh() * 0.55, choisi = null, i, r;
+    for (i = 0; i < sections.length; i++) {
+      r = sections[i].getBoundingClientRect();
+      if (r.top <= milieu && r.bottom > milieu) { choisi = sections[i]; break; }
+    }
+    if (!choisi) return; // ouverture marine ou pied de page : on garde la couleur en cours
+    var t = themeDe(choisi);
+    if (t !== themeCourant) { themeCourant = t; doc.setAttribute('data-fond', t); }
+  }
+  function majParallaxe() {
+    var h = vh(), force = window.innerWidth >= 900 ? 1 : 0.6; // écran étroit : mêmes décalages, plus courts
+    medias.forEach(function (m) {
+      var r = m.parentNode.getBoundingClientRect();
       if (r.bottom < 0 || r.top > h) return;
-      var p = (r.top + r.height / 2 - h / 2) / (h / 2 + r.height / 2);
-      p = Math.max(-1, Math.min(1, p));
-      img.style.transform = 'translate3d(0,' + (p * 2.5).toFixed(2) + '%,0) scale(1.06)';
+      var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / (h / 2 + r.height / 2)));
+      m.style.transform = 'translate3d(0,' + (p * 6).toFixed(2) + '%,0)';
+    });
+    vitesses.forEach(function (el) {
+      var v = el.getAttribute('data-vitesse'), r = el.parentNode.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > h + 80) return;
+      var ecart = r.top + r.height / 2 - h / 2; // du milieu du bloc au milieu de l'écran
+      var d = v === 'haut' ? Math.max(-70, Math.min(0, ecart * 0.13)) * force
+        : Math.max(-1, Math.min(1, ecart / (h / 2 + r.height / 2))) * Number(v) * force;
+      el.style.translate = '0 ' + d.toFixed(1) + 'px';
     });
   }
-  function auDefilement() { if (parallaxes.length && !prevu) { prevu = true; requestAnimationFrame(image); } }
-  if (parallaxes.length) {
-    window.addEventListener('scroll', auDefilement, { passive: true });
-    window.addEventListener('resize', auDefilement, { passive: true });
-    image();
+  var prevu = false;
+  function image() { prevu = false; if (!tunnel) majTheme(); majParallaxe(); }
+  function auDefilement() { if (!prevu) { prevu = true; requestAnimationFrame(image); } }
+  if (sections.length && !tunnel) {
+    // Le premier fond se pose sans transition : la page ne change pas de couleur en s'ouvrant.
+    doc.setAttribute('data-fond', themeDe(sections[0]));
+    themeCourant = themeDe(sections[0]);
+    document.body.style.transition = 'none';
+    doc.classList.add('glisse');
+    majTheme();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.style.transition = ''; }); });
   }
+  window.addEventListener('scroll', auDefilement, { passive: true });
+  window.addEventListener('resize', auDefilement, { passive: true });
+  image();
 })();

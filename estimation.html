@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Estimation immobilière gratuite à Rennes — Joran Frogeais</title>
-<meta name="description" content="Estimation gratuite et sans engagement par un conseiller Efficity. Ventes récentes, biens en concurrence, visite physique. Rapport sous 24 h.">
+<title>Estimation gratuite de Montfort-sur-Meu à l'ouest de Rennes</title>
+<meta name="description" content="Estimation gratuite et sans engagement par un conseiller Efficity. Ventes récentes, biens en concurrence, visite physique. Rapport sous 24 h ouvrées.">
 <meta name="theme-color" content="#284070">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Estimation immobilière gratuite à Rennes — Joran Frogeais">
-<meta property="og:description" content="Estimation gratuite et sans engagement par un conseiller Efficity. Ventes récentes, biens en concurrence, visite physique. Rapport sous 24 h.">
+<meta property="og:title" content="Estimation gratuite de Montfort-sur-Meu à l'ouest de Rennes">
+<meta property="og:description" content="Estimation gratuite et sans engagement par un conseiller Efficity. Ventes récentes, biens en concurrence, visite physique. Rapport sous 24 h ouvrées.">
 <meta property="og:url" content="https://joranfrogeaisimmobilier.com/estimation">
 <meta property="og:image" content="https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Joran Frogeais — Conseiller Efficity">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Estimation immobilière gratuite à Rennes — Joran Frogeais">
-<meta name="twitter:description" content="Estimation gratuite et sans engagement par un conseiller Efficity. Ventes récentes, biens en concurrence, visite physique. Rapport sous 24 h.">
+<meta name="twitter:title" content="Estimation gratuite de Montfort-sur-Meu à l'ouest de Rennes">
+<meta name="twitter:description" content="Estimation gratuite et sans engagement par un conseiller Efficity. Ventes récentes, biens en concurrence, visite physique. Rapport sous 24 h ouvrées.">
 <meta name="twitter:image" content="https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg">
 <link rel="canonical" href="https://joranfrogeaisimmobilier.com/estimation">
 <link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml">
@@ -135,7 +135,7 @@ body {
 
 .side-photo {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 5 / 4;
   border-radius: var(--radius);
   background: rgba(250, 250, 249, 0.10);
   box-shadow: 0 16px 40px rgba(10, 20, 40, 0.30);
@@ -617,6 +617,18 @@ input:focus, select:focus, textarea:focus {
 
 .rgpd-box input { margin-top: 3px; accent-color: var(--vert-action); }
 
+/* Identité professionnelle, une seule fois à l'écran : dans le panneau sur ordinateur,
+   sous le nom en haut du formulaire sur téléphone et tablette. */
+.qui-legal { font-size: 14px; line-height: 1.45; opacity: 0.92; }
+.qui-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.qui-legal span { white-space: nowrap; }
+.qui-legal-cote { margin: 2px 0 10px; }
+.qui-legal-haut { margin: -6px 0 18px; }
+@media (min-width: 1025px) { .qui-legal-haut { display: none; } }
+@media (max-width: 1024px) { .qui-legal-cote { display: none; } }
+.avis-google { margin-top: 18px; text-align: center; font-size: 15px; color: var(--gray-700); }
+.avis-google a { color: var(--vert-action-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
 /* TRUST BADGES */
 .trust-badges {
   display: flex;
@@ -666,6 +678,7 @@ input:focus, select:focus, textarea:focus {
   .side-panel-bottom { grid-template-columns: 1fr; }
   .side-photo { max-width: 140px; margin: 0 auto 18px; }
   .side-values { flex-direction: column; }
+  .value-row { flex: none; }
 }
 
 @media (max-width: 600px) {
@@ -674,8 +687,20 @@ input:focus, select:focus, textarea:focus {
   .efficity-logo { position: static; display: inline-block; margin-bottom: 12px; }
   .form-content, .progress-wrapper { padding-left: 24px; padding-right: 24px; }
   .header h1 { font-size: 22px; }
-  .step-indicator span:not(.step-number) { display: none; }
+  .step-indicator > span:not(.step-number) { display: none; }
 }
+/* Questions fréquentes, sous le formulaire : même texte que le JSON-LD de la page */
+.faq-estim { grid-column: 1 / -1; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 34px 40px 26px; }
+.faq-estim h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; line-height: 1.2; color: var(--marine); margin-bottom: 12px; text-wrap: balance; }
+.faq-item { position: relative; border-top: 1px solid rgba(40, 64, 112, 0.16); }
+.faq-item summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 17px 0; font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--marine); cursor: pointer; list-style: none; text-wrap: pretty; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: ''; flex: none; width: 16px; height: 16px; background: linear-gradient(var(--vert-action-deep), var(--vert-action-deep)) center / 100% 2px no-repeat, linear-gradient(var(--vert-action-deep), var(--vert-action-deep)) center / 2px 100% no-repeat; }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:focus-visible { outline: 3px solid var(--marine); outline-offset: 2px; }
+.faq-item p { padding: 0 32px 20px 0; max-width: 76ch; font-size: 17px; line-height: 1.6; color: var(--gray-700); }
+@media (max-width: 1024px) { .faq-estim { order: 3; } }
+@media (max-width: 600px) { .faq-estim { padding: 26px 24px 14px; } .faq-estim h2 { font-size: 25px; } .faq-item p { padding-right: 0; } }
 /* Téléphone visible dans l'en-tête et sous le formulaire, message d'erreur lisible (22/12) */
 .header-tel { margin-top: 10px; }
 .header-tel a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
@@ -695,7 +720,7 @@ input:focus, select:focus, textarea:focus {
   "@id": "https://joranfrogeaisimmobilier.com/#agent",
   "name": "Joran Frogeais",
   "alternateName": "Joran Frogeais Immobilier",
-  "description": "Conseiller immobilier indépendant Efficity basé à Montfort-sur-Meu (35), sur le pays de Montfort et l'ouest de Rennes Métropole. Estimation gratuite, mandat de vente, recherche acquéreur, investissement locatif. Réseau Efficity 2 500+ conseillers en France et 80+ portails de diffusion.",
+  "description": "Conseiller immobilier indépendant Efficity basé à Montfort-sur-Meu (35), sur le pays de Montfort et l'ouest de Rennes Métropole. Estimation gratuite, mandat de vente, recherche acquéreur, investissement locatif. Réseau Efficity 2 500+ conseillers en France et diffusion sur 80 sites.",
   "image": "https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg",
   "logo": "https://joranfrogeaisimmobilier.com/assets/photos/logo-efficity-color.png",
   "url": "https://joranfrogeaisimmobilier.com",
@@ -731,7 +756,7 @@ input:focus, select:focus, textarea:focus {
     {"@type": "City", "name": "Rennes"},
     {"@type": "AdministrativeArea", "name": "Rennes Métropole"},
     {"@type": "AdministrativeArea", "name": "Ille-et-Vilaine"},
-    {"@type": "Country", "name": "France (réseau Efficity 2 500+ conseillers)"}
+    {"@type": "Country", "name": "France"}
   ],
   "priceRange": "€€",
   "openingHoursSpecification": [
@@ -748,7 +773,7 @@ input:focus, select:focus, textarea:focus {
     "https://www.efficity.com/jfrogeais",
     "https://g.page/r/CSZXDsUPKb32EBM"
   ],
-  "knowsAbout": ["Estimation immobilière", "Vente maison", "Vente appartement", "Achat immobilier", "Mandat de vente exclusif", "Mandat de vente simple", "Chasseur immobilier", "Investissement locatif", "Marché immobilier Rennes Métropole", "Diffusion 80+ portails", "Réseau Efficity France"],
+  "knowsAbout": ["Estimation immobilière", "Vente maison", "Vente appartement", "Achat immobilier", "Mandat de vente exclusif", "Mandat de vente simple", "Chasseur immobilier", "Investissement locatif", "Marché immobilier Rennes Métropole", "Diffusion sur 80 sites", "Réseau Efficity France"],
   "potentialAction": {"@type": "ReserveAction", "name": "Demander une estimation gratuite", "target": "https://joranfrogeaisimmobilier.com/estimation"}
 }
 </script>
@@ -759,10 +784,10 @@ input:focus, select:focus, textarea:focus {
   "@id": "https://joranfrogeaisimmobilier.com/estimation#service",
   "serviceType": "Estimation immobilière",
   "name": "Estimation immobilière gratuite, sans engagement",
-  "description": "Estimation par un conseiller Efficity en 3 étapes : (1) Ventes récentes du secteur (méthodologie Efficity), (2) Biens actuellement en vente en concurrence directe, (3) Visite physique pour ajustement final. Rapport chiffré argumenté sous 24h ouvrées. 100% gratuite, aucun mandat à signer.",
+  "description": "Estimation par un conseiller Efficity en 3 étapes : (1) Ventes récentes du secteur (méthodologie Efficity), (2) Biens actuellement en vente en concurrence directe, (3) Visite physique pour ajustement final. Rapport chiffré argumenté sous 24 h ouvrées. 100% gratuite, aucun mandat à signer.",
   "provider": {"@id": "https://joranfrogeaisimmobilier.com/#agent"},
   "areaServed": [{"@type": "City", "name": "Montfort-sur-Meu"}, {"@type": "City", "name": "Rennes"}, {"@type": "AdministrativeArea", "name": "Ille-et-Vilaine"}, {"@type": "Country", "name": "France"}],
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Estimation 100% gratuite — aucune obligation de mandat"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Estimation 100% gratuite, aucune obligation de mandat"},
   "audience": {"@type": "Audience", "audienceType": "Propriétaires"},
   "url": "https://joranfrogeaisimmobilier.com/estimation"
 }
@@ -772,15 +797,16 @@ input:focus, select:focus, textarea:focus {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Combien coûte une estimation immobilière ?", "acceptedAnswer": {"@type": "Answer", "text": "L'estimation est 100% gratuite et sans engagement. Vous repartez avec un rapport chiffré sous 24h ouvrées, basé sur les ventes récentes du secteur et les biens en vente en concurrence directe sur votre secteur, même si vous ne signez pas de mandat."}},
-    {"@type": "Question", "name": "Sur quelle méthode est basée l'estimation ?", "acceptedAnswer": {"@type": "Answer", "text": "Trois sources croisées : (1) ventes récentes du secteur (base interne Efficity de 2 500+ conseillers), (2) biens actuellement EN VENTE en concurrence directe (vrai prix de marché), (3) visite physique pour identifier les points forts/faibles et ajuster. Pas d'algorithme black-box."}},
-    {"@type": "Question", "name": "Combien de temps pour recevoir l'estimation ?", "acceptedAnswer": {"@type": "Answer", "text": "Estimation en ligne : fourchette argumentée par mail dans la journée. Estimation complète après visite physique : rapport chiffré sous 24h ouvrées."}},
-    {"@type": "Question", "name": "Quelles informations dois-je fournir pour l'estimation ?", "acceptedAnswer": {"@type": "Answer", "text": "Type de bien, surface habitable, surface terrain, nombre de pièces/chambres, étage, état général, DPE, atouts (jardin, parking, vue), travaux récents. Toutes ces infos sont demandées dans le formulaire en 5 étapes (5 minutes)."}},
+    {"@type": "Question", "name": "Combien coûte une estimation immobilière ?", "acceptedAnswer": {"@type": "Answer", "text": "L'estimation est 100% gratuite et sans engagement. Vous repartez avec un rapport chiffré sous 24 h ouvrées, basé sur les ventes récentes du secteur et les biens en vente en concurrence directe sur votre secteur, même si vous ne signez pas de mandat."}},
+    {"@type": "Question", "name": "Sur quelle méthode est basée l'estimation ?", "acceptedAnswer": {"@type": "Answer", "text": "Trois sources croisées : les ventes récentes du secteur (base interne Efficity de 2 500+ conseillers), les biens actuellement en vente en concurrence directe, puis une visite physique pour identifier les points forts et les points faibles, et ajuster."}},
+    {"@type": "Question", "name": "Combien de temps pour recevoir l'estimation ?", "acceptedAnswer": {"@type": "Answer", "text": "Estimation en ligne : fourchette argumentée par mail sous 24 h ouvrées. Estimation complète après visite physique : rapport chiffré sous 24 h ouvrées."}},
+    {"@type": "Question", "name": "Quelles informations dois-je fournir pour l'estimation ?", "acceptedAnswer": {"@type": "Answer", "text": "Type de bien, adresse, surface habitable, surface du terrain, nombre de pièces et de chambres, étage, état général, DPE et atouts (jardin, parking, cave). Toutes ces infos sont demandées dans le formulaire (5 minutes)."}},
     {"@type": "Question", "name": "L'estimation est-elle juridiquement valable ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour usage personnel ou mise en vente : oui, c'est l'estimation utilisée pour fixer un prix de mandat. Pour succession ou divorce contesté : faire compléter par une expertise judiciaire (notaire ou expert immobilier agréé). Je peux orienter vers le bon interlocuteur si besoin."}}
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/css/motion.css?v=20261221">
+<link rel="stylesheet" href="assets/css/motion.css?v=20261230">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -799,6 +825,7 @@ input:focus, select:focus, textarea:focus {
         <picture><source type="image/webp" srcset="assets/photos/joran-agent-640.webp 640w, assets/photos/joran-agent-1100.webp 1100w" sizes="320px"><img src="assets/photos/joran-agent-1100.jpg" alt="Joran Frogeais" width="1100" height="880"></picture>
       </div>
       <div class="side-name">Joran Frogeais</div>
+      <p class="qui-legal qui-legal-cote">Joran Frogeais, EI, conseiller immobilier, agent commercial du réseau Efficity, RSAC Rennes <span>933 366 148</span>. <a href="/mentions-legales">Mentions légales</a> et <a href="/confidentialite">confidentialité</a>.</p>
       <div class="side-role">Conseiller Immobilier Efficity</div>
       <div class="side-role" style="opacity:0.8; font-size:13px;">Montfort-sur-Meu et ouest de Rennes</div>
     </div>
@@ -810,7 +837,7 @@ input:focus, select:focus, textarea:focus {
       </div>
       <div class="value-row">
         <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></div>
-        <div><strong>Réponse sous 24h ouvrées</strong><span>Étudiée et rédigée par mes soins</span></div>
+        <div><strong>Réponse sous 24 h ouvrées</strong><span>Une première fourchette par e-mail, que j'affine lors d'une visite</span></div>
       </div>
       <div class="value-row">
         <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
@@ -818,7 +845,7 @@ input:focus, select:focus, textarea:focus {
       </div>
       <div class="value-row">
         <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1l3 6 6 .9-4.5 4.4 1 6.7L12 16l-5.5 3 1-6.7L3 7.9 9 7z"/></svg></div>
-        <div><strong>Acquéreurs pré-qualifiés (courtier partenaire)</strong><span>Mes compromis ne capotent pas pour cause de prêt refusé : je travaille en binôme avec un courtier en prêts immobiliers</span></div>
+        <div><strong>Acquéreurs pré-qualifiés (courtier partenaire)</strong><span>Je travaille en binôme avec un courtier en prêts immobiliers : chaque acquéreur sérieux est pré-qualifié avant la visite</span></div>
       </div>
       <div class="value-row">
         <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
@@ -845,8 +872,9 @@ input:focus, select:focus, textarea:focus {
         <p>Conseiller immobilier · Montfort-sur-Meu, ouest de Rennes</p>
       </div>
     </div>
-    <h1>Demande d'estimation immobilière</h1>
-    <p class="subtitle">Réponse personnalisée sous 24h ouvrées, basée sur les ventes réelles de votre secteur</p>
+    <p class="qui-legal qui-legal-haut">Joran Frogeais, EI, conseiller immobilier, agent commercial du réseau Efficity, RSAC Rennes <span>933 366 148</span>. <a href="/mentions-legales">Mentions légales</a> et <a href="/confidentialite">confidentialité</a>.</p>
+    <h1>Estimation immobilière gratuite de Montfort-sur-Meu à l'ouest de Rennes</h1>
+    <p class="subtitle">Réponse personnalisée sous 24 h ouvrées, basée sur les ventes réelles de votre secteur</p>
     <p class="subtitle" style="margin-top:10px">
       <a href="/exemple-rapport-estimation" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Voir à quoi ressemble l'étude que vous allez recevoir</a>
     </p>
@@ -1060,10 +1088,10 @@ input:focus, select:focus, textarea:focus {
       </div>
 
       <div class="form-group">
-        <label>Votre projet</label>
-        <div class="radio-group">
+        <label id="projet-titre">Votre projet <span class="required">*</span></label>
+        <div class="radio-group" role="radiogroup" aria-labelledby="projet-titre">
           <div class="radio-card">
-            <input type="radio" name="projet" id="proj-vente" value="vente_imminente">
+            <input type="radio" name="projet" id="proj-vente" value="vente_imminente" required>
             <label for="proj-vente">Vente &lt; 3 mois</label>
           </div>
           <div class="radio-card">
@@ -1071,7 +1099,7 @@ input:focus, select:focus, textarea:focus {
             <label for="proj-6mois">Vente 3-6 mois</label>
           </div>
           <div class="radio-card">
-            <input type="radio" name="projet" id="proj-an" value="vente_1an" checked>
+            <input type="radio" name="projet" id="proj-an" value="vente_1an">
             <label for="proj-an">Vente &gt; 6 mois</label>
           </div>
           <div class="radio-card">
@@ -1106,9 +1134,19 @@ input:focus, select:focus, textarea:focus {
       <div class="trust-badge"><span class="icon">✓</span>Données sécurisées RGPD</div>
       <div class="trust-badge"><span class="icon">✓</span>Sans engagement</div>
     </div>
+    <p class="avis-google"><a href="https://g.page/r/CSZXDsUPKb32EBM" target="_blank" rel="noopener">Lire les avis de mes clients sur Google</a></p>
 
   </form>
 </div>
+
+<section class="faq-estim" aria-labelledby="faq-titre">
+  <h2 id="faq-titre">Avant de demander votre estimation</h2>
+  <details class="faq-item"><summary>Combien coûte une estimation immobilière ?</summary><p>L'estimation est 100% gratuite et sans engagement. Vous repartez avec un rapport chiffré sous 24 h ouvrées, basé sur les ventes récentes du secteur et les biens en vente en concurrence directe sur votre secteur, même si vous ne signez pas de mandat.</p></details>
+  <details class="faq-item"><summary>Sur quelle méthode est basée l'estimation ?</summary><p>Trois sources croisées : les ventes récentes du secteur (base interne Efficity de 2 500+ conseillers), les biens actuellement en vente en concurrence directe, puis une visite physique pour identifier les points forts et les points faibles, et ajuster.</p></details>
+  <details class="faq-item"><summary>Combien de temps pour recevoir l'estimation ?</summary><p>Estimation en ligne : fourchette argumentée par mail sous 24 h ouvrées. Estimation complète après visite physique : rapport chiffré sous 24 h ouvrées.</p></details>
+  <details class="faq-item"><summary>Quelles informations dois-je fournir pour l'estimation ?</summary><p>Type de bien, adresse, surface habitable, surface du terrain, nombre de pièces et de chambres, étage, état général, DPE et atouts (jardin, parking, cave). Toutes ces infos sont demandées dans le formulaire (5 minutes).</p></details>
+  <details class="faq-item"><summary>L'estimation est-elle juridiquement valable ?</summary><p>Pour usage personnel ou mise en vente : oui, c'est l'estimation utilisée pour fixer un prix de mandat. Pour succession ou divorce contesté : faire compléter par une expertise judiciaire (notaire ou expert immobilier agréé). Je peux orienter vers le bon interlocuteur si besoin.</p></details>
+</section>
 
 </div><!-- /.shell -->
 
@@ -1193,8 +1231,19 @@ function validateStep(step) {
       montrerErreur(f, "Cochez la case de confidentialité pour recevoir votre estimation.");
       return false;
     }
+    // Choix obligatoire sans réponse d'avance : une case du groupe doit être cochée.
+    if (f.type === "radio") {
+      if (stepEl.querySelector(`input[name="${f.name}"]:checked`)) continue;
+      montrerErreur(f, "Choisissez votre projet : une vente, avec son délai, ou une simple information.");
+      return false;
+    }
     if (!f.value) {
       montrerErreur(f, "Il manque : " + nomDuChamp(f) + ".");
+      return false;
+    }
+    // Commune déjà remplie depuis l'accueil : il manque encore le numéro et la rue.
+    if (f.dataset.commune && f.value.replace(/^[\s,]+/, "").trim() === f.dataset.commune) {
+      montrerErreur(f, "Ajoutez le numéro et la rue avant la commune.");
       return false;
     }
   }
@@ -1289,12 +1338,82 @@ document.querySelectorAll('input[name="type"]').forEach(radio => {
 });
 document.getElementById('grp-terrain').classList.add('show');
 
+// Le message d'erreur du projet s'efface quel que soit le choix coché.
+document.querySelectorAll('input[name="projet"]').forEach(radio => radio.addEventListener('change', () => {
+  document.getElementById('formErreur').hidden = true;
+  document.getElementById('proj-vente').removeAttribute('aria-invalid');
+}));
+
+/* Choix faits sur l'accueil (30/12) : /estimation?type=maison&commune=bedee&surface=110
+   Liste fermée. Ce qui n'y est pas est ignoré, rien de l'adresse n'est écrit dans la page :
+   on coche une case existante, on pose un nombre, on prend le nom de la commune dans la table. */
+(function () {
+  const TYPES = ['maison', 'appartement', 'terrain', 'local_commercial', 'bureau', 'fonds_commerce', 'autre'];
+  const COMMUNES = new Map(Object.entries({
+    'montfort-sur-meu': "35160 Montfort-sur-Meu",
+    'bedee': "35137 Bédée",
+    'breteil': "35160 Breteil",
+    'iffendic': "35750 Iffendic",
+    'talensac': "35160 Talensac",
+    'pleumeleuc': "35137 Pleumeleuc",
+    'montauban-de-bretagne': "35360 Montauban-de-Bretagne",
+    'la-chapelle-thouarault': "35590 La Chapelle-Thouarault",
+    'le-verger': "35160 Le Verger",
+    'breal-sous-montfort': "35310 Bréal-sous-Montfort",
+    'mordelles': "35310 Mordelles",
+    'l-hermitage': "35590 L'Hermitage",
+    'le-rheu': "35650 Le Rheu",
+    'cintre': "35310 Cintré",
+    'saint-gilles': "35590 Saint-Gilles",
+    'pace': "35740 Pacé",
+    'chavagne': "35310 Chavagne",
+    'vezin-le-coquet': "35132 Vezin-le-Coquet",
+    'pleine-fougeres': "35610 Pleine-Fougères",
+    'plelan-le-grand': "35380 Plélan-le-Grand",
+    'la-chapelle-chaussee': "35630 La Chapelle-Chaussée",
+    'montgermont': "35760 Montgermont",
+    'la-chapelle-des-fougeretz': "35520 La Chapelle-des-Fougeretz"
+  }));
+  const url = new URL(window.location.href), lu = url.searchParams;
+  if (!['type', 'commune', 'surface'].some(k => lu.has(k))) return;
+
+  const type = lu.get('type');
+  if (TYPES.includes(type)) {
+    const radio = [...document.querySelectorAll('input[name="type"]')].find(r => r.value === type);
+    radio.checked = true;
+    radio.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  const surface = lu.get('surface') || '';
+  if (/^[1-9]\d{0,5}$/.test(surface)) {
+    const champ = document.getElementById(type === 'terrain' ? 'surface_terrain' : 'surface');
+    const n = Number(surface);
+    if (n >= Number(champ.min) && n <= Number(champ.max)) champ.value = String(n);
+  }
+  const commune = COMMUNES.get(lu.get('commune'));
+  if (commune) {
+    const champ = document.getElementById('adresse');
+    champ.value = commune;
+    champ.dataset.commune = commune;
+    // Premier passage dans le champ : le curseur attend le numéro et la rue, devant la commune.
+    champ.addEventListener('focus', () => {
+      if (champ.value !== commune) return;
+      champ.value = ', ' + commune;
+      setTimeout(() => champ.setSelectionRange(0, 0), 0);
+    });
+    champ.addEventListener('blur', () => { if (champ.value === ', ' + commune) champ.value = commune; });
+  }
+  // Les choix quittent l'adresse, l'origine de la visite (utm) y reste.
+  ['type', 'commune', 'surface'].forEach(k => lu.delete(k));
+  history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+})();
+
 // Checkbox highlight
 document.querySelectorAll('.checkbox-item input').forEach(cb => {
   cb.addEventListener('change', e => e.target.closest('.checkbox-item').classList.toggle('checked', e.target.checked));
 });
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=turnstileReady&render=explicit" async defer></script>
-<script src="assets/js/motion.js?v=20261221" defer></script>
+<script src="assets/js/script.js?v=20261230" defer></script>
+<script src="assets/js/motion.js?v=20261230" defer></script>
 </body>
 </html>

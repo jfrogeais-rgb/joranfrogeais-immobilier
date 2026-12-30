@@ -1,25 +1,25 @@
-/* Mouvement du site : animation au défilement et 18 règles d'animation.
-   Chargé après style.css (et, sur /estimation, après le style de la page).
+/* Mouvement du site, chargé après style.css (et, sur /estimation, après le style de la page).
    Principes :
-   - Rien n'est caché par ce fichier seul. Les états de départ n'existent que sous
-     html.motion, classe posée par assets/js/motion.js quand le script tourne et que
-     le visiteur n'a pas demandé moins d'animations. Filet de sécurité à 2,5 s.
+   - Rien n'est caché par ce fichier seul. Les états de départ n'existent que sous html.motion,
+     classe posée par assets/js/motion.js quand le script tourne et que le visiteur n'a pas
+     demandé moins d'animations. Filet de sécurité à 2,5 s.
    - Tout ce qui bouge est sous @media (prefers-reduced-motion: no-preference).
-   - On n'anime que transform, opacity et filter. Aucune courbe ne dépasse 1 :
-     pas de ressort, pas de rebond (règle 12).
-   - Sorties 20 % plus courtes que les entrées (règle 13). */
+   - On anime transform, translate, opacity, filter et clip-path ; au survol, aussi l'ombre et
+     la lumière du verre. Aucune courbe ne dépasse 1 : pas de ressort, pas de rebond. */
 
 :root {
-  --m-ease-out: cubic-bezier(.22, 1, .36, 1);     /* 1. entrées */
+  --m-ease-out: cubic-bezier(.22, 1, .36, 1);     /* entrées */
   --m-ease-in: cubic-bezier(.55, 0, .75, .3);     /* sorties */
-  --m-ease-in-out: cubic-bezier(.65, 0, .35, 1);  /* 8. objet qui se déplace */
-  --m-entree: 200ms;                              /* 2. ce qui s'ouvre : 150 à 250 ms */
-  --m-sortie: 160ms;                              /* 13. 20 % plus court */
-  --m-revele: 800ms;                              /* révélations au défilement */
+  --m-ease-in-out: cubic-bezier(.65, 0, .35, 1);  /* objet qui se déplace */
+  --m-entree: 260ms;
+  --m-sortie: 200ms;                              /* 20 % plus court */
+  --m-revele: 850ms;                              /* révélations au défilement */
 }
 
-/* Filet : la feuille commune cache .reveal tant que script.js n'a pas répondu.
-   Sans html.motion, on l'affiche : aucun contenu n'attend un script pour exister. */
+/* Lumière du verre : --mx et --my sont posés par motion.js, --lueur va de 0 à 1 */
+@property --lueur { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+/* Une ancienne copie de style.css encore en cache cachait .reveal : on l'affiche toujours. */
 html .reveal { opacity: 1; transform: none; }
 
 /* Titres découpés en mots (spans posés par motion.js, texte inchangé) */
@@ -30,97 +30,191 @@ html .reveal { opacity: 1; transform: none; }
 }
 .mot__int { display: inline-block; }
 
-/* Supports de la pulsation (règle 7) et de l'icône qui entre (règle 16) */
+/* Supports de la pulsation et de l'icône qui entre */
 .merci-mark, .step-number { position: relative; }
+
+/* ---------- Fond qui change de couleur au défilement ----------
+   Sans animation, chaque section porte son propre fond. Avec html.glisse, les sections
+   deviennent transparentes et c'est le fond de page qui passe d'une couleur à l'autre. */
+html.glisse body { background-color: var(--paper); transition: background-color .8s ease; }
+html.glisse[data-fond="sable"] body { background-color: var(--sable); }
+html.glisse[data-fond="pale"] body { background-color: var(--marine-pale); }
+html.glisse main > :is(.section, .cta) { background-color: transparent; }
 
 @media (prefers-reduced-motion: no-preference) {
 
-  /* ---------- 3, 1. Titres : les mots montent sous un masque, 30 ms d'écart ---------- */
-  html.motion .titre-decoupe .mot__int { transition: transform 900ms var(--m-ease-out); }
+  /* ==================== 1. RÉVÉLATIONS AU DÉFILEMENT ==================== */
+
+  /* Titres : les mots montent sous un masque, 35 ms d'écart */
+  html.motion .titre-decoupe .mot__int { transition: transform 950ms var(--m-ease-out); }
   html.motion .titre-decoupe:not(.is-in) .mot__int { transform: translate3d(0, 110%, 0); }
 
-  /* ---------- 15. Révélations : léger déplacement, flou qui se dissipe, opacité ---------- */
-  html.motion .reveal,
-  html.motion [data-reveal] {
-    transition: opacity var(--m-revele) var(--m-ease-out),
-                transform var(--m-revele) var(--m-ease-out),
-                filter var(--m-revele) var(--m-ease-out);
+  /* Blocs et lignes de liste : ils montent l'un après l'autre (retard posé par motion.js) */
+  html.motion :is(.reveal, [data-reveal]):not([data-reveal="image"]) {
+    transition: opacity var(--m-revele) var(--m-ease-out), transform var(--m-revele) var(--m-ease-out),
+      filter var(--m-revele) var(--m-ease-out), translate .3s var(--m-ease-out), box-shadow .3s ease, --lueur .35s ease;
   }
-  html.motion .reveal:not(.is-in),
-  html.motion [data-reveal]:not(.is-in) {
-    opacity: 0; transform: translate3d(0, 22px, 0); filter: blur(6px);
+  html.motion :is(.reveal, [data-reveal]):not([data-reveal="image"]):not(.is-in) {
+    opacity: 0; transform: translate3d(0, 34px, 0); filter: blur(5px);
   }
+  html.motion .value-item.reveal:not(.is-in) { transform: translate3d(28px, 0, 0); }
 
-  /* ---------- Images : elles montent sous leur cadre et se posent ----------
-     Équivalent du dévoilement par clip-path, en transform seul : le cadre masque
-     (overflow hidden), l'image entre légèrement agrandie et décalée vers le bas. */
-  html.motion .motion-img { transition: opacity 1s var(--m-ease-out), transform 1.4s var(--m-ease-out), filter 1s var(--m-ease-out); }
-  html.motion .motion-img:not(.is-in) { opacity: 0; transform: translate3d(0, 22px, 0); filter: blur(6px); }
-  html.motion .motion-cadre > .motion-img:not(.is-in) { transform: translate3d(0, 8%, 0) scale(1.12); filter: blur(8px); }
-  html.motion .motion-cadre { overflow: hidden; }
+  /* Grands cadres : ils montent et prennent leur taille */
+  html.motion :is([data-reveal="cadre"], .cta-inner.reveal) { transition-duration: 1.05s, 1.05s, 1.05s, .3s, .3s, .35s; }
+  html.motion :is([data-reveal="cadre"], .cta-inner.reveal):not(.is-in) { transform: translate3d(0, 64px, 0) scale(.93); filter: none; }
 
-  /* ---------- Parallaxe légère (ordinateur) ---------- */
-  html.motion .motion-parallaxe { will-change: transform; }
+  /* Coches : elles se tracent, l'une après l'autre */
+  html.motion .coches path { stroke-dasharray: 22; transition: stroke-dashoffset .55s var(--m-ease-out); }
+  html.motion .coches svg { transition: opacity .15s linear; }
+  html.motion :is(.reveal, [data-reveal]):not(.is-in) .coches path { stroke-dashoffset: 22; }
+  html.motion :is(.reveal, [data-reveal]):not(.is-in) .coches svg { opacity: 0; }
+  html.motion .coches li:nth-child(1) :is(svg, path) { transition-delay: 280ms; }
+  html.motion .coches li:nth-child(2) :is(svg, path) { transition-delay: 390ms; }
+  html.motion .coches li:nth-child(3) :is(svg, path) { transition-delay: 500ms; }
+  html.motion .coches li:nth-child(4) :is(svg, path) { transition-delay: 610ms; }
+  html.motion .coches li:nth-child(5) :is(svg, path) { transition-delay: 720ms; }
+  html.motion .coches li:nth-child(n+6) :is(svg, path) { transition-delay: 830ms; }
 
-  /* ---------- 4. Appui : scale 0,97 ---------- */
-  .btn:active:not(:disabled), .nav-cta:active, .btn-link:active,
-  .mobile-cta a:active, .nav-toggle:active, .faq-item summary:active {
-    transform: scale(.97);
-  }
-  .nav-toggle, .faq-item summary { transition: transform 120ms var(--m-ease-out); }
+  /* Numéros : ils se posent */
+  html.motion .reveal :is(.step-num, .value-num) { transition: transform .75s var(--m-ease-out) .18s, opacity .4s ease .18s; }
+  html.motion .reveal:not(.is-in) .step-num { transform: scale(.4) rotate(-16deg); opacity: 0; }
+  html.motion .reveal:not(.is-in) .value-num { transform: translate3d(0, 26px, 0) scale(.7); opacity: 0; }
+  .value-num { transform-origin: 0 100%; }
 
-  /* ---------- 2, 9, 10, 11, 13. Menu mobile ----------
-     Il naît du bouton (en haut à droite), depuis scale 0,95, en 200 ms ;
-     il y retourne en 160 ms. La classe de sortie est posée par motion.js. */
-  html.motion .nav-links.open {
-    transform-origin: calc(100% - 28px) 0;
-    animation: m-pop-entree var(--m-entree) var(--m-ease-out) both;
-  }
-  html.motion .nav-links.motion-ferme {
-    display: flex; pointer-events: none;
-    transform-origin: calc(100% - 28px) 0;
-    animation: m-pop-sortie var(--m-sortie) var(--m-ease-in) both;
-  }
+  /* Photos : dévoilées de bas en haut dans leur cadre */
+  html.motion [data-reveal="image"] img { transition: clip-path 1.15s var(--m-ease-out), transform 1.5s var(--m-ease-out); clip-path: inset(0 0 0 0); }
+  html.motion [data-reveal="image"]:not(.is-in) img { clip-path: inset(100% 0 0 0); transform: scale(1.12); }
 
-  /* ---------- 2, 10, 11, 13, 18. FAQ en accordéon ----------
-     La réponse descend de la question en 200 ms, y remonte en 160 ms ;
-     le « + » tourne sur place en croix (même objet, nouvel état). */
-  html.motion .faq-item[open] > :not(summary) {
-    animation: m-depuis-haut var(--m-entree) var(--m-ease-out) both;
+  /* ==================== 2. OUVERTURE DE PAGE ====================
+     La photo s'ouvre dans son cadre de verre, la carte du nom vient se poser, le texte monte.
+     Titre et photo sont visibles dès la première image : rien ne retarde l'affichage. */
+  .hero-visual img { animation: m-photo-ouvre 1.2s var(--m-ease-out) backwards; }
+  .profile-photo img { animation: m-photo-ouvre 1.2s var(--m-ease-out) backwards; }
+  .hero-visual .hero-card { animation: m-carte-pose .9s var(--m-ease-out) .4s backwards; }
+  .hero-text > :not(h1) { animation: m-hausse .8s var(--m-ease-out) backwards; }
+  .hero-text > h1 ~ * { animation-delay: 90ms; }
+  .hero-text > h1 ~ * ~ * { animation-delay: 170ms; }
+  .hero-text > h1 ~ * ~ * ~ * { animation-delay: 250ms; }
+
+  /* ==================== 3. LUMIÈRE SUR LE VERRE ====================
+     Sous le curseur à l'ordinateur, sur la carte du milieu de l'écran au téléphone. */
+  .lumiere, .step, .trust-card, .article-card, .bien-card, .faq-item, .contact-quick-card, .testimonial,
+  .cta-inner, .section-dark > .section-inner {
+    --eclat: 255, 255, 255; --clarte: .11; --rayon: 300px;
+    background-image: radial-gradient(var(--rayon) circle at var(--mx, 50%) var(--my, 50%),
+      rgba(var(--eclat), calc(var(--lueur) * var(--clarte))), transparent 70%);
+    transition: translate .3s var(--m-ease-out), box-shadow .3s ease, border-color .2s ease, --lueur .35s ease;
   }
-  html.motion .faq-item.motion-ferme > :not(summary) {
-    animation: m-vers-haut var(--m-sortie) var(--m-ease-in) both;
+  .trust-card { --clarte: .16; }
+  .cta-inner, .section-dark > .section-inner, .cadre-marine { --rayon: 420px; }
+  /* Sur une carte claire, la lumière est bleu pâle : du blanc ne se verrait pas. */
+  .step, .article-card, .faq-item, .contact-quick-card, .testimonial { --eclat: 190, 207, 235; --clarte: .55; }
+  .lumiere-claire { --clarte: .62; }
+
+  /* ==================== 4. GESTES ==================== */
+  .btn, .nav-cta {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .25s ease,
+      translate .25s var(--m-ease-out), transform 120ms var(--m-ease-out);
   }
+  .btn:active:not(:disabled), .nav-cta:active, .btn-link:active, .mobile-cta a:active,
+  .nav-toggle:active, .nav-appel:active, .faq-item summary:active { transform: scale(.97); }
+  .nav-toggle, .nav-appel, .faq-item summary { transition: transform 120ms var(--m-ease-out), background-color .2s ease; }
+  .nav-toggle line { transition: transform .3s var(--m-ease-out), opacity .15s linear; }
+
+  /* FAQ : la réponse descend de la question et y remonte, la croix tourne sur place */
+  html.motion .faq-item[open] > :not(summary) { animation: m-depuis-haut var(--m-entree) var(--m-ease-out) both; }
+  html.motion .faq-item.motion-ferme > :not(summary) { animation: m-vers-haut var(--m-sortie) var(--m-ease-in) both; }
   html.motion .faq-item.motion-ferme summary::after { transform: none; }
   .faq-item summary::after { transition: transform var(--m-entree) var(--m-ease-in-out); }
 
   /* ---------- Tunnel d'estimation ---------- */
-  /* 14, 15. L'étape suivante entre avec du poids (ancien et nouvel écran se relaient) */
-  html.motion .step-content.active { animation: m-ecran 320ms var(--m-ease-out) both; }
-  /* 2. Champ conditionnel qui s'ouvre */
+  html.motion .step-content.active { animation: m-ecran 360ms var(--m-ease-out) both; }
   html.motion .conditional.show { animation: m-depuis-haut var(--m-entree) var(--m-ease-out) both; }
-  /* 16. La coche d'une étape validée apparaît en fondu, flou qui se dissipe */
-  html.motion .step-indicator.completed .step-number::before {
-    display: inline-block; animation: m-icone 240ms var(--m-ease-out) both;
-  }
-  /* 7. Pulsation de réussite : un anneau qui s'élargit et s'efface, une fois */
+  html.motion .step-indicator.completed .step-number::before { display: inline-block; animation: m-icone 240ms var(--m-ease-out) both; }
   html.motion .step-indicator.completed .step-number::after {
     content: ''; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none;
     border: 2px solid currentColor; opacity: 0; animation: m-pulsation 520ms var(--m-ease-out) forwards;
   }
 
-  /* ---------- 7, 16. Page de remerciement : la coche entre, puis une pulsation ---------- */
+  /* ---------- Page de remerciement ---------- */
   .merci-mark:not(.is-warn) svg { animation: m-icone 320ms var(--m-ease-out) 120ms both; }
   .merci-mark:not(.is-warn)::after {
     content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
     border: 2px solid currentColor; opacity: 0; animation: m-pulsation 700ms var(--m-ease-out) 380ms forwards;
   }
 
-  /* ---------- 14. D'une page à l'autre : fondu enchaîné (navigateurs compatibles) ---------- */
+  /* ==================== 5. D'UNE PAGE À L'AUTRE ====================
+     Fondu enchaîné, le menu reste en place. La règle qui l'active vraiment est dans l'en-tête
+     de chaque page (<style>@view-transition…</style>) : lue ici, Chrome la découvre parfois
+     trop tard. Elle reste ici en secours, le temps que toutes les pages l'aient. */
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: m-fondu-sortie 200ms var(--m-ease-in) both; }
-  ::view-transition-new(root) { animation: m-fondu-entree 250ms var(--m-ease-out) both; }
+  .nav { view-transition-name: menu; }
+  ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: m-fondu-entree 340ms var(--m-ease-out) both; mix-blend-mode: normal; }
+  ::view-transition-group(menu) { animation-duration: 340ms; animation-timing-function: var(--m-ease-in-out); }
 }
+
+/* ---------- Menu du téléphone : il descend de la barre ---------- */
+@media (prefers-reduced-motion: no-preference) and (max-width: 1180px) {
+  .nav-links.open { animation: m-menu-entree .3s var(--m-ease-out) both; transform-origin: 100% 0; }
+  @supports selector(:popover-open) {
+    .nav-links[popover] {
+      opacity: 0; transform: translate3d(0, -14px, 0) scale(.97); transform-origin: 100% 0;
+      transition: opacity .2s var(--m-ease-out), transform .3s var(--m-ease-out), display .3s allow-discrete, overlay .3s allow-discrete;
+    }
+    .nav-links[popover]:popover-open { opacity: 1; transform: none; }
+    @starting-style { .nav-links[popover]:popover-open { opacity: 0; transform: translate3d(0, -14px, 0) scale(.97); } }
+    /* Les liens arrivent ligne après ligne */
+    .nav-links[popover]:popover-open > a { animation: m-hausse .45s var(--m-ease-out) backwards; }
+    .nav-links[popover]:popover-open > a:nth-child(2) { animation-delay: 35ms; }
+    .nav-links[popover]:popover-open > a:nth-child(3) { animation-delay: 70ms; }
+    .nav-links[popover]:popover-open > a:nth-child(4) { animation-delay: 105ms; }
+    .nav-links[popover]:popover-open > a:nth-child(5) { animation-delay: 140ms; }
+    .nav-links[popover]:popover-open > a:nth-child(6) { animation-delay: 175ms; }
+    .nav-links[popover]:popover-open > a:nth-child(7) { animation-delay: 210ms; }
+    .nav-links[popover]:popover-open > a:nth-child(n+8) { animation-delay: 245ms; }
+  }
+}
+
+/* ---------- Souris : survols (jamais au doigt) ----------
+   Seules les cartes qui mènent quelque part se soulèvent ; les autres prennent la lumière. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .btn:not([disabled]):hover, .nav-cta:hover { translate: 0 -3px; }
+  .btn:not([disabled]):active, .nav-cta:active { translate: 0 0; }
+  .btn-primary:not([disabled]):hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .40), 0 16px 30px rgba(16, 26, 44, .28); }
+
+  .leve:hover, .article-card:hover, a.bien-card:hover, .contact-quick-card:hover {
+    translate: 0 -7px; box-shadow: 0 22px 40px rgba(24, 48, 96, .20);
+  }
+  /* La zone sous une carte soulevée reste active : pas de tremblement au bord bas. */
+  :is(.leve, .article-card, a.bien-card, .btn):hover::before { content: ''; position: absolute; inset: 100% 0 auto; height: 8px; }
+
+  :is(.lumiere, .step, .trust-card, .article-card, .bien-card, .faq-item, .contact-quick-card, .testimonial,
+    .cta-inner, .section-dark > .section-inner):hover { --lueur: 1; }
+
+  /* Menu : le trait se dessine sous le mot */
+  .nav-links a:not(.active):not(.nav-cta) {
+    background: linear-gradient(var(--forest-soft), var(--forest-soft)) 0 calc(100% - 4px) / 0% 2px no-repeat;
+    transition: background-size .32s var(--m-ease-out), color .2s ease;
+  }
+  .nav-links a:not(.active):not(.nav-cta):hover { background-size: 100% 2px; }
+
+  /* Photos : elles s'approchent doucement */
+  .bien-photo img, .zoom img { transition: transform .7s var(--m-ease-out); }
+  .bien-card:hover .bien-photo img, .zoom:hover img { transform: scale(1.06); }
+}
+
+/* ---------- Doigt : pas de survol. La carte qui passe au milieu de l'écran
+   s'éclaire et se soulève (classe posée par motion.js). ---------- */
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+  .au-centre { --lueur: 1; --my: 0%; }
+  :is(.leve, .article-card, a.bien-card, .contact-quick-card, .step).au-centre { translate: 0 -6px; box-shadow: 0 20px 38px rgba(24, 48, 96, .20); }
+  .zoom img, .bien-photo img { transition: transform .7s var(--m-ease-out); }
+  .zoom.au-centre img, .bien-card.au-centre .bien-photo img { transform: scale(1.06); }
+}
+
+/* Pages à formulaire (elles ne chargent que cette feuille) : cadre au format du portrait, sans bande vide */
+.side-panel .side-photo { aspect-ratio: 5 / 4; }
 
 /* Lenis (défilement doux, ordinateur seulement) : réglages recommandés par la bibliothèque */
 html.lenis, html.lenis body { height: auto; }
@@ -128,12 +222,13 @@ html.lenis { scroll-behavior: auto !important; }
 .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
 
-@keyframes m-pop-entree { from { opacity: 0; transform: scale(.95); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes m-pop-sortie { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.95); } }
-@keyframes m-depuis-haut { from { opacity: 0; transform: translate3d(0, -6px, 0); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes m-vers-haut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(0, -6px, 0); } }
-@keyframes m-ecran { from { opacity: 0; transform: translate3d(0, 10px, 0); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes m-hausse { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+@keyframes m-photo-ouvre { from { clip-path: inset(14% 13% 14% 13% round 22px); scale: 1.08; } to { clip-path: inset(0 0 0 0 round 22px); scale: 1; } }
+@keyframes m-carte-pose { from { opacity: 0; transform: translate3d(-34px, 18px, 0); } to { opacity: 1; transform: none; } }
+@keyframes m-menu-entree { from { opacity: 0; transform: translate3d(0, -14px, 0) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes m-depuis-haut { from { opacity: 0; transform: translate3d(0, -8px, 0); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes m-vers-haut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(0, -8px, 0); } }
+@keyframes m-ecran { from { opacity: 0; transform: translate3d(0, 14px, 0); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes m-icone { from { opacity: 0; transform: scale(.6); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes m-pulsation { from { opacity: .6; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
 @keyframes m-fondu-entree { from { opacity: 0; } to { opacity: 1; } }
-@keyframes m-fondu-sortie { from { opacity: 1; } to { opacity: 0; } }
