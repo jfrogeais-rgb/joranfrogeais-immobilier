@@ -25,6 +25,7 @@
 <link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=20261221">
 <link rel="stylesheet" href="assets/css/motion.css?v=20261221">
+<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>
 <!-- SEO_SCHEMA_GEO -->
 <script type="application/ld+json">
 {
@@ -121,7 +122,7 @@
       </div>
     </div>
     <div class="hero-visual">
-      <picture><source type="image/webp" srcset="assets/photos/joran-agent-640.webp 640w, assets/photos/joran-agent-1100.webp 1100w" sizes="(max-width: 960px) min(500px, 100vw), 560px"><img src="assets/photos/joran-agent-1100.jpg" alt="Joran Frogeais — acheter votre bien à Rennes" width="1100" height="880" fetchpriority="high"></picture>
+      <picture><source type="image/webp" srcset="assets/photos/joran-agent-640.webp 640w, assets/photos/joran-agent-1100.webp 1100w" sizes="(max-width: 960px) min(500px, 100vw), 560px"><img src="assets/photos/joran-agent-1100.jpg" alt="Joran Frogeais, conseiller immobilier Efficity" width="1100" height="880" fetchpriority="high"></picture>
     </div>
   </div>
 </section>
@@ -204,7 +205,7 @@
       <details class="faq-item"><summary>Délai entre offre acceptée et signature ?</summary><p>60 à 90 jours en moyenne : 7-10 jours pour signer le compromis chez le notaire, 10 jours de rétractation pour l'acquéreur, 45-60 jours d'instruction du prêt bancaire, signature acte authentique. Je suis le dossier à chaque étape.</p></details>
       <details class="faq-item"><summary>Comment se passe la pré-qualification financière avec votre courtier ?</summary><p>30 minutes au téléphone avec mon courtier partenaire avant les visites : capacité d'emprunt précise, simulations de taux à jour, validation de l'apport et de la situation pro. À l'issue, vous recevez par mail un document "capacité d'achat validée" que vous présentez avec vos offres. Concrètement : les vendeurs prennent vos offres au sérieux, vous gagnez sur les négociations face à des acquéreurs non qualifiés.</p></details>
       <details class="faq-item"><summary>Combien de biens visite-t-on en moyenne avant un achat ?</summary><p>5 à 8 visites en moyenne pour mes acquéreurs (vs 15-20 en autonomie pure sur les portails). La différence : je présélectionne uniquement les biens qui matchent vos critères réels et votre capacité d'achat validée, je vous évite les déceptions sur place et je vous montre des biens off-market dès qu'ils arrivent.</p></details>
-      <details class="faq-item"><summary>Et si je cherche un bien hors de votre zone (Bretagne) ?</summary><p>Je vous mets en relation avec un confrère Efficity dans la zone visée (réseau 2 500+ conseillers en France). Vous gardez le même niveau de service avec quelqu'un qui connaît son marché local. Si vous achetez via mon réseau, je touche un parrainage côté Efficity — c'est transparent et ne vous coûte rien de plus.</p></details>
+      <details class="faq-item"><summary>Et si je cherche un bien hors de votre zone (Bretagne) ?</summary><p>Je vous mets en relation avec un confrère Efficity dans la zone visée (réseau 2 500+ conseillers en France). Vous gardez le même niveau de service avec quelqu'un qui connaît son marché local. Si vous achetez via mon réseau, je touche un parrainage côté Efficity : c'est transparent et ne vous coûte rien de plus.</p></details>
       <details class="faq-item"><summary>Peut-on faire baisser le prix d'un bien affiché ?</summary><p>Oui, mais sur arguments. Je prépare votre offre avec des comparables récents (ventes notariées du secteur, biens en concurrence actuels) et le rapport de visite (travaux à prévoir, points négatifs documentés). Sur les biens en surcote ou en marché depuis plus de 90 jours, marge de négociation moyenne observée : 3 à 7 %. Sur les biens au juste prix avec plusieurs offres, mieux vaut être au prix avec un dossier béton.</p></details>
       <details class="faq-item"><summary>Comment repérez-vous les signaux d'alerte sur un bien ?</summary><p>Avant la visite : ancienneté de l'annonce (au-delà de 90 jours = négociation possible mais aussi parfois bien problématique), historique de prix (baisses successives = signal), DPE et travaux récents déclarés. Pendant la visite : humidité non traitée, fissures structurelles, conformité électrique/gaz, vis-à-vis non mentionné, nuisances sonores. Je vous fais un rapport visite écrit dans les 24h avec mes alertes.</p></details>
     </div>
@@ -228,11 +229,11 @@
   "@type": "Service",
   "@id": "https://joranfrogeaisimmobilier.com/acheter#service",
   "serviceType": "Recherche pour acquéreur",
-  "name": "Accompagnement acquéreur — accès off-market",
+  "name": "Accompagnement acquéreur et accès off-market",
   "description": "Recherche de biens correspondant à votre projet, accès au réseau Efficity 2 500+ conseillers (biens off-market 24-72h en avance), partenariat courtier en prêts immobiliers (taux négociés + acquéreurs pré-qualifiés), visites accompagnées, négociation, suivi notaire. Service gratuit pour l'acquéreur.",
   "provider": {"@id": "https://joranfrogeaisimmobilier.com/#agent"},
   "areaServed": [{"@type": "City", "name": "Montfort-sur-Meu"}, {"@type": "City", "name": "Rennes"}, {"@type": "AdministrativeArea", "name": "Ille-et-Vilaine"}],
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Service gratuit pour l'acquéreur — honoraires payés par le vendeur"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Service gratuit pour l'acquéreur, honoraires payés par le vendeur"},
   "audience": {"@type": "Audience", "audienceType": "Acquéreurs"},
   "url": "https://joranfrogeaisimmobilier.com/acheter"
 }
@@ -266,7 +267,7 @@
   <div><h4>Ressources</h4><ul><li><a href="/biens">Mes biens</a></li><li><a href="/conseils">Conseils</a></li><li><a href="/secteur">Estimation par commune</a></li><li><a href="/exemple-rapport-estimation">Exemple d'étude</a></li><li><a href="/temoignages">Avis clients</a></li><li><a href="/a-propos">À propos</a></li></ul></div>
   <div><h4>Contact</h4><ul><li><a href="tel:+33758631170">07 58 63 11 70</a></li><li><a href="mailto:jfrogeais@efficity.com">jfrogeais@efficity.com</a></li><li><a href="/criteres-acheteur">Critères acheteur</a></li><li><a href="/mentions-legales">Mentions légales</a></li></ul></div>
 </div><div class="footer-bottom">
-  <span>© <span data-year>2026</span> Joran Frogeais — Conseiller indépendant Efficity</span>
+  <span>© <span data-year>2026</span> Joran Frogeais, conseiller indépendant Efficity</span>
   <span><a href="/confidentialite">Confidentialité</a> · <a href="/mentions-legales">Mentions légales</a></span>
 </div></footer>
 

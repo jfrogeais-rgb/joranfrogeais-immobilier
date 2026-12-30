@@ -1,0 +1,112 @@
+{
+  "montfort-sur-meu": {
+    "commune": "Montfort-sur-Meu",
+    "sujet": "Étang de la Cane et son lavoir",
+    "auteur": "Floranne2006",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page_commons": "https://commons.wikimedia.org/wiki/File:Etang_de_la_cane.JPG",
+    "recadree": "oui",
+    "alt": "Lavoir en bois fleuri au bord de l'eau, entouré de saules et de verdure sous un ciel bleu"
+  },
+  "breal-sous-montfort": {
+    "commune": "Bréal-sous-Montfort",
+    "sujet": "Château de la Haute-Forêt",
+    "auteur": "Yves LC",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page_commons": "https://commons.wikimedia.org/wiki/File:Br%C3%A9al-sous-Montfort-chateau-hforet1.jpg",
+    "recadree": "oui",
+    "alt": "Château en pierre claire aux toits d'ardoise, entre de grands cèdres, derrière une pelouse"
+  },
+  "bedee": {
+    "commune": "Bédée",
+    "sujet": "Mairie de Bédée",
+    "auteur": "Édouard Hue (User:EdouardHue)",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page_commons": "https://commons.wikimedia.org/wiki/File:Mairie,_B%C3%A9d%C3%A9e,_France.jpg",
+    "recadree": "oui",
+    "alt": "Mairie de Bédée, façade ocre aux volets bleus, parterres fleuris et ciel nuageux"
+  },
+  "iffendic": {
+    "commune": "Iffendic",
+    "sujet": "Étang au vallon de la Chambre au Loup, à l'automne",
+    "auteur": "Bo35bo35",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "page_commons": "https://commons.wikimedia.org/wiki/File:Iffendic_(35)_Vallon_de_la_Chambre_au_Loup_-_17.jpg",
+    "recadree": "oui",
+    "alt": "Étang calme reflétant des arbres aux couleurs d'automne et un ciel bleu"
+  },
+  "pace": {
+    "commune": "Pacé",
+    "sujet": "Rivière et espace vert au printemps",
+    "auteur": "chisloup",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "page_commons": "https://commons.wikimedia.org/wiki/File:35740_Pac%C3%A9,_France_-_panoramio_(15).jpg",
+    "recadree": "oui",
+    "alt": "Rivière sinueuse bordée d'herbe et d'iris jaunes, petit pont et peupliers"
+  },
+  "le-rheu": {
+    "commune": "Le Rheu",
+    "sujet": "Mairie du Rheu",
+    "auteur": "chisloup",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "page_commons": "https://commons.wikimedia.org/wiki/File:La_mairie_du_rheu_-_panoramio.jpg",
+    "recadree": "oui",
+    "alt": "Mairie du Rheu en brique rouge et pierre blanche, toit d'ardoise sous un grand ciel bleu"
+  },
+  "mordelles": {
+    "commune": "Mordelles",
+    "sujet": "Allée du château de la Haichois",
+    "auteur": "EdouardHue",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page_commons": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_la_Haichois_(Mordelles,_Ille-et-Vilaine,_France).jpg",
+    "recadree": "non",
+    "alt": "Chemin sous de grands arbres menant à une demeure claire baignée de lumière"
+  },
+  "breteil": {
+    "commune": "Breteil",
+    "sujet": "Église Saint-Malo de Breteil",
+    "auteur": "Floranne2006",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page_commons": "https://commons.wikimedia.org/wiki/File:Eglise_de_Breteil_2012.jpg",
+    "recadree": "oui",
+    "alt": "Église de Breteil en pierre brune et toits d'ardoise, sous un ciel bleu"
+  },
+  "talensac": {
+    "commune": "Talensac",
+    "sujet": "Église Saint-Méen de Talensac",
+    "auteur": "Erwan Corre",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page_commons": "https://commons.wikimedia.org/wiki/File:L%27%C3%A9glise_Saint-M%C3%A9en_de_Talensac_-_14_ao%C3%BBt_2016_-_01.jpg",
+    "recadree": "oui",
+    "alt": "Église de Talensac en pierre rouge, haie et fleurs roses sous un ciel pommelé"
+  },
+  "montauban-de-bretagne": {
+    "commune": "Montauban-de-Bretagne",
+    "sujet": "Hôtel de ville de Montauban-de-Bretagne",
+    "auteur": "chisloup",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "page_commons": "https://commons.wikimedia.org/wiki/File:La_mairie_de_montauban_de_bretagne_-_panoramio.jpg",
+    "recadree": "oui",
+    "alt": "Hôtel de ville en pierre claire au toit d'ardoise, parvis pavé et ciel bleu à nuages"
+  },
+  "rennes": {
+    "commune": "Rennes",
+    "sujet": "La Vilaine et les quais vus du pont Jean-Jaurès",
+    "auteur": "Romainbehar",
+    "licence": "CC0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page_commons": "https://commons.wikimedia.org/wiki/File:Rennes_-_Pont_Jean-Jaur%C3%A8s_-_La_Vilaine,_c%C3%B4t%C3%A9_amont.jpg",
+    "recadree": "oui",
+    "alt": "La Vilaine entre les quais et leurs immeubles anciens, reflets sous un ciel bleu"
+  }
+}
