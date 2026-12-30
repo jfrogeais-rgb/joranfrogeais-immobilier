@@ -31,24 +31,28 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": ["RealEstateAgent", "LocalBusiness"],
-  "name": "Joran Frogeais",
-  "description": "Conseiller immobilier indépendant Efficity à Vezin-le-Coquet et sur le secteur. Estimation et vente de maisons, appartements, terrains, locaux commerciaux et bureaux.",
-  "url": "https://joranfrogeaisimmobilier.com/estimation-appartement-vezin-le-coquet",
-  "telephone": "+33758631170",
-  "email": "jfrogeais@efficity.com",
-  "image": "https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg",
-  "address": {"@type": "PostalAddress", "addressLocality": "Montfort-sur-Meu", "postalCode": "35160", "addressRegion": "Bretagne", "addressCountry": "FR"},
-  "priceRange": "Honoraires sur barème Efficity",
-  "areaServed": [{"@type":"City","name":"Vezin-le-Coquet"},{"@type":"City","name":"Le Rheu"},{"@type":"City","name":"Pacé"},{"@type":"City","name":"Saint-Gilles"},{"@type":"City","name":"L'Hermitage"}],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Services immobiliers à Vezin-le-Coquet",
-    "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Estimation d'un appartement à Vezin-le-Coquet"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vente d'un appartement à Vezin-le-Coquet"}}
-    ]
-  }
+  "@graph": [
+    {
+      "@type": ["RealEstateAgent", "LocalBusiness"],
+      "@id": "https://joranfrogeaisimmobilier.com/#agent",
+      "name": "Joran Frogeais",
+      "description": "Conseiller immobilier indépendant Efficity basé à Montfort-sur-Meu.",
+      "url": "https://joranfrogeaisimmobilier.com",
+      "telephone": "+33758631170",
+      "email": "jfrogeais@efficity.com",
+      "image": "https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg",
+      "address": {"@type": "PostalAddress", "addressLocality": "Montfort-sur-Meu", "postalCode": "35160", "addressRegion": "Bretagne", "addressCountry": "FR"}
+    },
+    {
+      "@type": "Service",
+      "@id": "https://joranfrogeaisimmobilier.com/estimation-appartement-vezin-le-coquet#service",
+      "name": "Estimation d'un appartement à Vezin-le-Coquet",
+      "serviceType": "Estimation immobilière",
+      "url": "https://joranfrogeaisimmobilier.com/estimation-appartement-vezin-le-coquet",
+      "provider": {"@id": "https://joranfrogeaisimmobilier.com/#agent"},
+      "areaServed": [{"@type":"City","name":"Vezin-le-Coquet"},{"@type":"City","name":"Le Rheu"},{"@type":"City","name":"Pacé"},{"@type":"City","name":"Saint-Gilles"},{"@type":"City","name":"L'Hermitage"}]
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">

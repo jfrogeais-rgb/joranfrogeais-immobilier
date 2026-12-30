@@ -31,24 +31,28 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": ["RealEstateAgent", "LocalBusiness"],
-  "name": "Joran Frogeais",
-  "description": "Conseiller immobilier indépendant Efficity à Montgermont et sur le secteur. Estimation et vente de maisons, appartements, terrains, locaux commerciaux et bureaux.",
-  "url": "https://joranfrogeaisimmobilier.com/estimation-maison-montgermont",
-  "telephone": "+33758631170",
-  "email": "jfrogeais@efficity.com",
-  "image": "https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg",
-  "address": {"@type": "PostalAddress", "addressLocality": "Montfort-sur-Meu", "postalCode": "35160", "addressRegion": "Bretagne", "addressCountry": "FR"},
-  "priceRange": "Honoraires sur barème Efficity",
-  "areaServed": [{"@type":"City","name":"Montgermont"},{"@type":"City","name":"Pacé"},{"@type":"City","name":"Saint-Grégoire"},{"@type":"City","name":"La Chapelle-des-Fougeretz"},{"@type":"City","name":"Gévezé"}],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Services immobiliers à Montgermont",
-    "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Estimation d'une maison à Montgermont"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vente d'une maison à Montgermont"}}
-    ]
-  }
+  "@graph": [
+    {
+      "@type": ["RealEstateAgent", "LocalBusiness"],
+      "@id": "https://joranfrogeaisimmobilier.com/#agent",
+      "name": "Joran Frogeais",
+      "description": "Conseiller immobilier indépendant Efficity basé à Montfort-sur-Meu.",
+      "url": "https://joranfrogeaisimmobilier.com",
+      "telephone": "+33758631170",
+      "email": "jfrogeais@efficity.com",
+      "image": "https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg",
+      "address": {"@type": "PostalAddress", "addressLocality": "Montfort-sur-Meu", "postalCode": "35160", "addressRegion": "Bretagne", "addressCountry": "FR"}
+    },
+    {
+      "@type": "Service",
+      "@id": "https://joranfrogeaisimmobilier.com/estimation-maison-montgermont#service",
+      "name": "Estimation d'une maison à Montgermont",
+      "serviceType": "Estimation immobilière",
+      "url": "https://joranfrogeaisimmobilier.com/estimation-maison-montgermont",
+      "provider": {"@id": "https://joranfrogeaisimmobilier.com/#agent"},
+      "areaServed": [{"@type":"City","name":"Montgermont"},{"@type":"City","name":"Pacé"},{"@type":"City","name":"Saint-Grégoire"},{"@type":"City","name":"La Chapelle-des-Fougeretz"},{"@type":"City","name":"Gévezé"}]
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">

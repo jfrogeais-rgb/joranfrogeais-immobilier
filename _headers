@@ -14,14 +14,15 @@
 
 # Cache des fichiers statiques. Une règle par dossier : si deux règles donnaient
 # le même en-tête, Cloudflare Pages joindrait les deux valeurs.
-# CSS et JS : noms fixes (style.css, script.js) qui changent de contenu à chaque
-# retouche, donc cache court. Le navigateur réutilise sa copie une heure, puis la
-# revérifie ; pendant un jour il peut servir l'ancienne copie le temps de la revérifier.
+# Le HTML, sitemap.xml et llms.txt gardent le réglage de Cloudflare Pages
+# (max-age=0, must-revalidate) : une correction est visible tout de suite.
+# CSS et JS : les pages les appellent avec ?v=empreinte du contenu, donc 30 jours.
+# ⚠️ Lancer tools/seo-communes/versions.js --appliquer avant chaque publication.
 /assets/css/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=2592000
 
 /assets/js/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=2592000
 
 # Polices : un fichier ne change jamais de contenu sous le même nom.
 /assets/fonts/*
@@ -39,3 +40,7 @@
 
 /favicon.ico
   Cache-Control: public, max-age=604800
+
+# L'adresse technique de l'hébergeur ne doit pas doubler le site dans Google.
+https://:projet.pages.dev/*
+  X-Robots-Tag: noindex

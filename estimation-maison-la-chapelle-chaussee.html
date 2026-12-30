@@ -31,24 +31,28 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": ["RealEstateAgent", "LocalBusiness"],
-  "name": "Joran Frogeais",
-  "description": "Conseiller immobilier indépendant Efficity à La Chapelle-Chaussée et sur le secteur. Estimation et vente de maisons, appartements, terrains, locaux commerciaux et bureaux.",
-  "url": "https://joranfrogeaisimmobilier.com/estimation-maison-la-chapelle-chaussee",
-  "telephone": "+33758631170",
-  "email": "jfrogeais@efficity.com",
-  "image": "https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg",
-  "address": {"@type": "PostalAddress", "addressLocality": "Montfort-sur-Meu", "postalCode": "35160", "addressRegion": "Bretagne", "addressCountry": "FR"},
-  "priceRange": "Honoraires sur barème Efficity",
-  "areaServed": [{"@type":"City","name":"La Chapelle-Chaussée"},{"@type":"City","name":"Bécherel"},{"@type":"City","name":"Langan"},{"@type":"City","name":"Romillé"},{"@type":"City","name":"Irodouër"}],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Services immobiliers à La Chapelle-Chaussée",
-    "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Estimation d'une maison à La Chapelle-Chaussée"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vente d'une maison à La Chapelle-Chaussée"}}
-    ]
-  }
+  "@graph": [
+    {
+      "@type": ["RealEstateAgent", "LocalBusiness"],
+      "@id": "https://joranfrogeaisimmobilier.com/#agent",
+      "name": "Joran Frogeais",
+      "description": "Conseiller immobilier indépendant Efficity basé à Montfort-sur-Meu.",
+      "url": "https://joranfrogeaisimmobilier.com",
+      "telephone": "+33758631170",
+      "email": "jfrogeais@efficity.com",
+      "image": "https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg",
+      "address": {"@type": "PostalAddress", "addressLocality": "Montfort-sur-Meu", "postalCode": "35160", "addressRegion": "Bretagne", "addressCountry": "FR"}
+    },
+    {
+      "@type": "Service",
+      "@id": "https://joranfrogeaisimmobilier.com/estimation-maison-la-chapelle-chaussee#service",
+      "name": "Estimation d'une maison à La Chapelle-Chaussée",
+      "serviceType": "Estimation immobilière",
+      "url": "https://joranfrogeaisimmobilier.com/estimation-maison-la-chapelle-chaussee",
+      "provider": {"@id": "https://joranfrogeaisimmobilier.com/#agent"},
+      "areaServed": [{"@type":"City","name":"La Chapelle-Chaussée"},{"@type":"City","name":"Bécherel"},{"@type":"City","name":"Langan"},{"@type":"City","name":"Romillé"},{"@type":"City","name":"Irodouër"}]
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">

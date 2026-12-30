@@ -31,24 +31,28 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": ["RealEstateAgent", "LocalBusiness"],
-  "name": "Joran Frogeais",
-  "description": "Conseiller immobilier indépendant Efficity à Bédée et sur le secteur. Estimation et vente de maisons, appartements, terrains, locaux commerciaux et bureaux.",
-  "url": "https://joranfrogeaisimmobilier.com/estimation-maison-bedee",
-  "telephone": "+33758631170",
-  "email": "jfrogeais@efficity.com",
-  "image": "https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg",
-  "address": {"@type": "PostalAddress", "addressLocality": "Montfort-sur-Meu", "postalCode": "35160", "addressRegion": "Bretagne", "addressCountry": "FR"},
-  "priceRange": "Honoraires sur barème Efficity",
-  "areaServed": [{"@type":"City","name":"Bédée"},{"@type":"City","name":"Montfort-sur-Meu"},{"@type":"City","name":"Pleumeleuc"},{"@type":"City","name":"Breteil"},{"@type":"City","name":"Montauban-de-Bretagne"}],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Services immobiliers à Bédée",
-    "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Estimation d'une maison à Bédée"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vente d'une maison à Bédée"}}
-    ]
-  }
+  "@graph": [
+    {
+      "@type": ["RealEstateAgent", "LocalBusiness"],
+      "@id": "https://joranfrogeaisimmobilier.com/#agent",
+      "name": "Joran Frogeais",
+      "description": "Conseiller immobilier indépendant Efficity basé à Montfort-sur-Meu.",
+      "url": "https://joranfrogeaisimmobilier.com",
+      "telephone": "+33758631170",
+      "email": "jfrogeais@efficity.com",
+      "image": "https://joranfrogeaisimmobilier.com/assets/photos/joran-og.jpg",
+      "address": {"@type": "PostalAddress", "addressLocality": "Montfort-sur-Meu", "postalCode": "35160", "addressRegion": "Bretagne", "addressCountry": "FR"}
+    },
+    {
+      "@type": "Service",
+      "@id": "https://joranfrogeaisimmobilier.com/estimation-maison-bedee#service",
+      "name": "Estimation d'une maison à Bédée",
+      "serviceType": "Estimation immobilière",
+      "url": "https://joranfrogeaisimmobilier.com/estimation-maison-bedee",
+      "provider": {"@id": "https://joranfrogeaisimmobilier.com/#agent"},
+      "areaServed": [{"@type":"City","name":"Bédée"},{"@type":"City","name":"Montfort-sur-Meu"},{"@type":"City","name":"Pleumeleuc"},{"@type":"City","name":"Breteil"},{"@type":"City","name":"Montauban-de-Bretagne"}]
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
